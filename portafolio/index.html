@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Rich Ayala · Visualización 3D</title>
+<meta name="description" content="Portafolio de visualización 3D: stands, BTL y experiencias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  CÓMO USARLA
+  1. Sube esta carpeta tal cual a GitHub Pages o Cloudflare Pages.
+  2. Crea estas carpetas junto a index.html y suelta tus archivos:
+       assets/renders/   imágenes (jpg, png, webp)
+       assets/videos/    animaciones (mp4)
+       assets/models/    modelos (.glb o .gltf)
+  3. Edita SOLO el bloque SITE de más abajo: nombre, correo, enlaces y la lista de archivos.
+-->
+<style>
+/* Identidad Atipia: negro #090909 + blanco cálido. Para añadir un color de acento, cambia --acento */
+:root{--bg:#090909;--panel:#0f0f10;--line:rgba(242,240,235,.14);--txt:#F2F0EB;--mute:rgba(242,240,235,.62);--acento:#F2F0EB;--head:'Syne','Arial Black',system-ui,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);font-family:var(--body);color:var(--txt);font-size:1.06rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--txt);outline-offset:3px}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.035em;line-height:.88}
+.eyebrow{display:block;margin-bottom:1.3rem;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,3vw,2.5rem);background:linear-gradient(rgba(9,9,9,.9),rgba(9,9,9,0));font-size:.76rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+nav #logo{font-family:var(--head);font-weight:800;font-size:1.05rem;letter-spacing:.04em}
+nav #logo sup{font-size:.6em;margin-left:.1em}
+nav .links{display:flex;gap:clamp(.9rem,2.5vw,2rem)}
+nav a{text-decoration:none}
+nav .links a:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* Portada */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(65% 60% at 50% 55%,#1d1d20 0%,#0d0d0e 55%,#090909 100%)}
+.hero h1{position:absolute;z-index:1;font-size:clamp(4.2rem,17vw,16rem);pointer-events:none}
+.hero h1.a{left:clamp(1rem,3vw,2.5rem);top:11vh}
+.hero h1.b{right:clamp(1rem,3vw,2.5rem);bottom:7vh;color:transparent;-webkit-text-stroke:1.5px var(--txt)}
+.w{display:block;overflow:hidden;padding:.06em .04em}
+.w span{display:block}
+.hero model-viewer{position:absolute;inset:0;z-index:2;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.hero .sub{position:absolute;z-index:3;left:clamp(1rem,3vw,2.5rem);bottom:7vh;max-width:21rem;font-weight:500}
+.hero .sub small{display:block;margin-top:.6rem;font-weight:400;color:var(--mute);font-size:.9rem}
+
+/* Secciones */
+.dark{background:var(--bg);color:var(--txt)}
+.sec-title{font-size:clamp(3rem,9vw,8rem)}
+#renders{position:relative;overflow:hidden;background:var(--panel);border-top:1px solid var(--line)}
+.rwrap{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:2.2rem}
+.rhead{padding:0 clamp(1rem,3vw,2.5rem);display:flex;justify-content:space-between;align-items:end;gap:2rem}
+.rhead p,#animaciones header p,#modelos header p{max-width:24rem;color:var(--mute)}
+.track{display:flex;gap:1.2rem;padding:0 clamp(1rem,3vw,2.5rem);width:max-content;will-change:transform}
+.card{position:relative;flex:none;width:min(62vw,880px);height:58svh;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#1c1c1f,#121214);border:1px solid var(--line)}
+.card img,.card video{width:100%;height:100%;object-fit:cover;display:block}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.1rem 1rem;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:500}
+.card figcaption span{display:block;margin-top:.15rem;font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.vacio::before{content:"Aquí va tu archivo";position:absolute;top:1rem;left:1.1rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.prog{margin:0 clamp(1rem,3vw,2.5rem);height:2px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--acento);transform:scaleX(0);transform-origin:left}
+
+#animaciones{background:var(--bg);padding:clamp(5rem,12vw,10rem) clamp(1rem,3vw,2.5rem);border-top:1px solid var(--line)}
+#animaciones header,#modelos header{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(2rem,5vw,4rem)}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.vgrid .card{width:auto;height:auto;aspect-ratio:16/9}
+.vgrid .card:nth-child(3n+1){grid-column:1/-1}
+
+#modelos{background:var(--panel);padding:clamp(5rem,12vw,10rem) clamp(1rem,3vw,2.5rem);border-top:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1.2rem}
+.mcard{background:radial-gradient(90% 80% at 50% 40%,#1f1f22,#0d0d0e);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mcard model-viewer{width:100%;height:clamp(300px,36vw,460px);--poster-color:transparent}
+.mcard div{padding:.9rem 1.1rem 1.1rem;font-weight:500;border-top:1px solid var(--line)}
+.mcard div span{display:block;margin-top:.15rem;font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* Contacto: el cierre invertido, blanco cálido sobre negro */
+#contacto{background:var(--txt);color:var(--bg);padding:clamp(5rem,12vw,10rem) clamp(1rem,3vw,2.5rem) 2.5rem}
+#contacto :focus-visible{outline-color:var(--bg)}
+#contacto .eyebrow{color:rgba(9,9,9,.6)}
+#contacto h2{font-size:clamp(2.6rem,9vw,8.5rem);max-width:15ch}
+#contacto .mail{display:inline-block;margin-top:2.2rem;font-family:var(--head);font-weight:700;font-size:clamp(1.3rem,3.4vw,2.6rem);letter-spacing:-.02em}
+#contacto ul{list-style:none;display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:clamp(3rem,8vw,7rem);font-size:.76rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+@media (max-width:799px){
+  nav .links{gap:.8rem;font-size:.66rem}
+  .rwrap{height:auto;padding:5rem 0 3rem}
+  .rhead,#animaciones header,#modelos header{flex-direction:column;align-items:start;gap:1rem}
+  .track{width:auto;flex-direction:column}
+  .card{width:100%;height:auto;aspect-ratio:4/3}
+  .prog{display:none}
+  .vgrid{grid-template-columns:1fr}
+  .hero .sub{bottom:auto;top:46vh}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../#home" id="logo" aria-label="Volver a Atipia">ATIPIA<sup>®</sup></a>
+  <div class="links"><a href="#renders">Renders</a><a href="#animaciones">Animaciones</a><a href="#modelos">Modelos 3D</a><a href="#contacto">Contacto</a></div>
+</nav>
+
+<section class="hero" id="inicio">
+  <h1 class="a"><span class="w"><span>Rich</span></span></h1>
+  <h1 class="b"><span class="w"><span>Ayala</span></span></h1>
+  <model-viewer id="hero-mv" camera-controls disable-zoom interaction-prompt="none" touch-action="pan-y" shadow-intensity="1.1" exposure="1.05" camera-orbit="0deg 80deg auto" alt="Modelo 3D destacado"></model-viewer>
+  <p class="sub">Credenciales de Rich Ayala · Atipia®. Visualización 3D para stands, BTL y experiencias.<small>Desplázate y el modelo gira. También puedes arrastrarlo.</small></p>
+</section>
+
+<section class="dark" id="renders">
+  <div class="rwrap">
+    <div class="rhead"><div><span class="eyebrow">01 / Renders</span><h2 class="sec-title">Renders</h2></div><p>Stands, activaciones y espacios, vistos desde el ángulo que mejor los cuenta.</p></div>
+    <div class="track" id="track"></div>
+    <div class="prog"><i></i></div>
+  </div>
+</section>
+
+<section class="dark" id="animaciones">
+  <header><div><span class="eyebrow">02 / Animaciones</span><h2 class="sec-title">Animaciones</h2></div><p>Recorridos y piezas en movimiento. Se reproducen solas al llegar a ellas.</p></header>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<section id="modelos">
+  <header><div><span class="eyebrow">03 / Modelos 3D</span><h2 class="sec-title">Modelos 3D</h2></div><p>Gíralos, acércalos y míralos por dentro. En el celular, algunos se pueden ver en tu espacio con realidad aumentada.</p></header>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<section id="contacto">
+  <span class="eyebrow">04 / ¿Tienes un proyecto?</span>
+  <h2>¿Tienes un stand o una activación en mente?</h2>
+  <a class="mail" href="../#contact" style="display:block;margin-top:1.4rem;font-size:clamp(1rem,2vw,1.4rem)">Cotiza tu proyecto en Atipia® →</a>
+  <a class="mail" id="mail" href="#"></a>
+  <ul id="redes"></ul>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+<script>
+/* ============ EDITA SOLO ESTE BLOQUE ============ */
+const SITE = {
+  correo: 'ricardoayalaher@gmail.com',
+  redes: [
+    { t: 'Atipia®', u: '../' },
+    { t: 'Behance', u: '#' },
+    { t: 'LinkedIn', u: '#' },
+    { t: 'Instagram', u: '#' }
+  ],
+  // Modelo grande de la portada. Los de ejemplo vienen de internet; cámbialos por los tuyos, p. ej. 'assets/models/mi-stand.glb'
+  hero: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb',
+  renders: [
+    { t: 'Stand 9×6 m', d: 'Vista general', src: 'assets/renders/render-01.jpg' },
+    { t: 'Activación BTL', d: 'Ambiente nocturno', src: 'assets/renders/render-02.jpg' },
+    { t: 'Experiencia inmersiva', d: 'Detalle de iluminación', src: 'assets/renders/render-03.jpg' },
+    { t: 'Materiales y acabados', d: 'Acercamiento', src: 'assets/renders/render-04.jpg' }
+  ],
+  animaciones: [
+    { t: 'Recorrido del stand', d: 'Cinema 4D + Redshift', src: 'assets/videos/animacion-01.mp4', poster: '' },
+    { t: 'Montaje paso a paso', d: 'Animación 3D', src: 'assets/videos/animacion-02.mp4', poster: '' },
+    { t: 'Motion de marca', d: 'Motion graphics', src: 'assets/videos/animacion-03.mp4', poster: '' }
+  ],
+  modelos: [
+    { t: 'Modelo de ejemplo 1', d: 'Reemplázalo por tu .glb o .gltf', src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb' },
+    { t: 'Modelo animado de ejemplo', d: 'Los .glb con animación se reproducen solos', src: 'https://modelviewer.dev/shared-assets/models/RobotExpressive.glb', anim: true }
+  ]
+};
+/* ================================================== */
+
+const $ = s => document.querySelector(s);
+const make = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+const caption = x => `<figcaption>${x.t}<span>${x.d || ''}</span></figcaption>`;
+
+// Contenido
+$('#hero-mv').setAttribute('src', SITE.hero);
+$('#mail').textContent = SITE.correo;
+$('#mail').href = 'mailto:' + SITE.correo;
+SITE.redes.forEach(r => { const li = make('li'); li.innerHTML = `<a href="${r.u}" target="_blank" rel="noopener">${r.t}</a>`; $('#redes').append(li); });
+
+SITE.renders.forEach(x => {
+  const f = make('figure', 'card', `<img src="${x.src}" alt="${x.t}" loading="lazy">${caption(x)}`);
+  f.querySelector('img').addEventListener('error', e => { e.target.remove(); f.classList.add('vacio'); });
+  $('#track').append(f);
+});
+
+const videos = [];
+SITE.animaciones.forEach(x => {
+  const f = make('figure', 'card', `<video muted loop playsinline preload="metadata" src="${x.src}" ${x.poster ? `poster="${x.poster}"` : ''}></video>${caption(x)}`);
+  const v = f.querySelector('video');
+  v.addEventListener('error', () => { v.remove(); f.classList.add('vacio'); });
+  videos.push(v); $('#vgrid').append(f);
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .45 });
+videos.forEach(v => io.observe(v));
+
+SITE.modelos.forEach(x => {
+  const c = make('div', 'mcard', `<model-viewer src="${x.src}" alt="${x.t}" camera-controls auto-rotate ${x.anim ? 'autoplay' : ''} ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" touch-action="pan-y" loading="lazy"></model-viewer><div>${x.t}<span>${x.d}</span></div>`);
+  $('#mgrid').append(c);
+});
+
+// Movimiento
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reduce) {
+  const lenis = new Lenis({ lerp: .1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.startsWith('#')) { e.preventDefault(); lenis.scrollTo(id); }
+  }));
+
+  // Entrada de la portada (el único momento animado por sí solo)
+  gsap.from('.hero .w span', { yPercent: 105, duration: 1.2, ease: 'power4.out', stagger: .15 });
+  gsap.from('.hero .sub', { opacity: 0, y: 16, duration: 1, delay: .7 });
+
+  // El modelo de la portada gira con el scroll
+  const mv = $('#hero-mv');
+  ScrollTrigger.create({
+    trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
+    onUpdate: s => mv.setAttribute('camera-orbit', `${s.progress * 320}deg ${80 - s.progress * 20}deg auto`)
+  });
+
+  // Galería horizontal de renders (solo en pantallas anchas)
+  gsap.matchMedia().add('(min-width: 800px)', () => {
+    const track = $('#track');
+    const dist = () => track.scrollWidth - innerWidth + 40;
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#renders', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } })
+      .to(track, { x: () => -dist() }, 0)
+      .to('.prog i', { scaleX: 1 }, 0);
+  });
+}
+</script>
+</body>
+</html>
