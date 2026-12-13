@@ -1,614 +1,265 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATIPIA® — Creative Studio</title>
-
-<script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
- }
-}
-</script>
-
+<title>ATIPIA STUDIO — Interactive Project Archive</title>
+<meta name="description" content="Atipia Studio — estudio de servicios audiovisuales 3D / 3D audiovisual studio.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap');
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:#080808;color:#f1f0eb;font-family:'DM Sans',sans-serif}
-a{color:inherit;text-decoration:none}
-
-header{
- height:75px;padding:0 6%;display:flex;
- align-items:center;justify-content:space-between;
- border-bottom:1px solid #292929;
- position:sticky;top:0;z-index:10;background:#080808ee
-}
-.logo{font-size:26px;font-weight:800;letter-spacing:-2px}
-.logo span{color:#d8ff3e}
-nav{display:flex;gap:30px;align-items:center}
-nav a,button{font-size:10px;letter-spacing:2px}
-nav a{color:#aaa}
-nav a:hover{color:#d8ff3e}
-
-.hero{height:850px;max-height:90vh;min-height:650px;position:relative;overflow:hidden}
-#machine{position:absolute;inset:0}
-#machine canvas{width:100%;height:100%;display:block}
-
-.overlay{
- position:absolute;inset:0;padding:45px 7%;
- display:flex;flex-direction:column;justify-content:space-between;
- pointer-events:none
-}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#d8ff3e}
-.hero-title{margin:auto 0}
-.hero-title h1{
- font-size:clamp(75px,13vw,165px);line-height:.8;
- letter-spacing:-.11em;font-weight:800
-}
-.hero-title h1 span{color:#d8ff3e}
-.hero-title p{font-size:10px;letter-spacing:3px;margin-top:25px}
-.instructions{
- font-size:10px;letter-spacing:2px;color:#d8ff3e;
- margin-top:22px
-}
-.hero-bottom{
- display:flex;justify-content:space-between;align-items:center;
- font-size:9px;letter-spacing:2px;color:#ccc;gap:15px
-}
-.hero-bottom button{
- padding:13px 18px;background:#d8ff3e;color:#080808;
- border:0;cursor:pointer;font-weight:700
-}
-section.content{padding:110px 8%;border-top:1px solid #292929}
-.heading{margin-bottom:55px}
-.heading h2,.about h2,.contact h2{
- font-size:clamp(55px,8vw,95px);line-height:.9;
- letter-spacing:-.09em;margin-top:20px
-}
-.heading p,.about p{color:#999;font-size:14px;line-height:1.8;margin-top:25px;max-width:550px}
-
-.projects{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.project{
- min-height:380px;display:flex;align-items:center;justify-content:center;
- background:radial-gradient(circle,#444,#141414 70%);position:relative
-}
-.project:nth-child(2){margin-top:70px;background:radial-gradient(circle,#62503e,#141414)}
-.project:nth-child(3){grid-column:1/-1;background:radial-gradient(circle,#294239,#111)}
-.project-art{font-size:clamp(100px,18vw,220px);font-weight:800;color:#d8ff3e}
-.project-label{position:absolute;bottom:20px;left:25px;font-size:12px}
-.project-label small{display:block;color:#aaa;margin-top:7px}
-
-.services-list{border-top:1px solid #292929}
-.services-list article{
- display:grid;grid-template-columns:60px 1fr;
- padding:30px 0;border-bottom:1px solid #292929
-}
-.services-list article>span{color:#d8ff3e}
-.services-list h3{font-size:27px;margin-bottom:8px}
-.services-list p{color:#999;font-size:13px}
-
-.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about-symbol{background:#d8ff3e;color:#080808;min-height:380px;display:grid;place-items:center;font-size:250px;font-weight:800}
-
-.contact{background:#d8ff3e;color:#080808;padding:110px 8%}
-.contact .eyebrow{color:#555}
-.contact h2{font-size:clamp(60px,10vw,130px);margin:35px 0 60px}
-.contact-bottom{border-top:1px solid #82932f;padding-top:25px}
-.contact-bottom a{font-size:clamp(18px,3vw,30px)}
-
-footer{padding:35px 6%;display:flex;justify-content:space-between;color:#999;font-size:10px}
-
-@media(max-width:700px){
- header{height:65px}
- nav{gap:13px}
- nav a{font-size:8px}
- .hero{height:760px}
- .overlay{padding:35px 6%}
- .hero-title h1{font-size:18vw}
- .hero-bottom{flex-wrap:wrap}
- section.content{padding:75px 7%}
- .projects{grid-template-columns:1fr}
- .project:nth-child(2){margin-top:0}
- .project:nth-child(3){grid-column:auto}
- .about{grid-template-columns:1fr}
- .about-symbol{min-height:270px}
- .contact{padding:80px 7%}
- footer{gap:20px;flex-wrap:wrap}
-}
+:root{--bg:#08090b;--fg:#f1f1ed;--muted:#8b8d91;--line:rgba(255,255,255,.15);--accent:#d9d1bf}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+#scene{position:fixed;inset:0}canvas{display:block}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header{position:fixed;z-index:5;top:0;left:0;right:0;padding:27px 34px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.brand{font-size:23px;letter-spacing:.25em;font-weight:600}.brand small{display:block;text-align:center;font-size:9px;letter-spacing:.55em;margin-top:5px}
+.topright{font-size:10px;letter-spacing:.18em;color:#c7c7c2;display:flex;gap:24px;align-items:center}
+.topright button{pointer-events:auto;background:none;border:1px solid var(--line);color:inherit;font:inherit;letter-spacing:inherit;padding:8px 12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#aboutBtn:hover{background:var(--fg);color:#08090b;border-color:var(--fg)}
+.lang{display:flex;gap:4px;pointer-events:none}
+.lang button{border-color:transparent;padding:8px 7px;color:#8b8d91}
+.lang button[aria-pressed="true"]{color:var(--fg);border-color:var(--line)}
+.lang button:hover{color:var(--fg)}
+.intro{position:fixed;z-index:4;left:36px;bottom:40px;pointer-events:none;max-width:calc(100vw - 40px)}
+h1{font-size:clamp(22px,3.4vw,42px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin:0 0 10px}
+.intro p{font-size:12px;color:#a8a9a7;line-height:1.6;margin:0;max-width:300px}
+.hint{position:fixed;right:35px;bottom:38px;z-index:4;text-align:right;font-size:9px;letter-spacing:.16em;color:#a6a7a5;line-height:2;pointer-events:none}
+#project,#about{position:fixed;inset:0;z-index:10;background:rgba(5,6,8,.96);display:none;overflow:auto}
+#about{z-index:12}
+#project.open,#about.open{display:block}
+#project,#about{opacity:0;transition:opacity .5s ease}
+#about{transition-duration:.35s}
+#project.show,#about.show{opacity:1}
+#project .project-content{transform:translateY(18px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#project.show .project-content{transform:none}
+.project-head{position:sticky;top:0;z-index:2;padding:23px 30px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#08090b 75%,transparent)}
+.project-head button{background:none;border:1px solid var(--line);color:var(--fg);padding:10px 15px;font-size:10px;letter-spacing:.16em;cursor:pointer;transition:background .2s,color .2s}
+.project-head button:hover{background:var(--fg);color:#08090b}
+.project-content{max-width:1400px;margin:3vh auto 8vh;padding:0 5vw}
+.project-meta{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}
+.project-meta .num{font-size:10px;color:var(--muted);letter-spacing:.2em}
+.project-meta h2{font-size:clamp(34px,6vw,76px);font-weight:400;letter-spacing:-.05em;margin:10px 0}
+.project-meta p{color:#a8a9a7;font-size:12px;line-height:1.6;max-width:330px}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.shot{min-height:190px;position:relative;overflow:hidden;background:#16191c;border:1px solid rgba(255,255,255,.1);grid-column:span 4}
+.shot:nth-child(1){grid-column:span 8;min-height:370px}.shot:nth-child(2){grid-column:span 4;min-height:370px}.shot:nth-child(3),.shot:nth-child(4){grid-column:span 6}
+.shot:before{content:"";position:absolute;inset:0;background:var(--art);background-size:cover;background-position:center;filter:saturate(.8)}
+.shot:after{content:attr(data-label);position:absolute;left:15px;bottom:13px;font-size:9px;letter-spacing:.18em;color:white;text-shadow:0 1px 8px #000}
+.gallery-note{color:#777;font-size:10px;letter-spacing:.12em;margin-top:22px}
+.about-body{max-width:820px;margin:7vh auto 10vh;padding:0 6vw}
+.about-body h2{font-size:clamp(34px,6vw,72px);font-weight:400;letter-spacing:-.05em;line-height:1;margin:0 0 30px}
+.about-body p{font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:#cfd0cc;margin:0 0 20px;max-width:62ch}
+.about-body p:first-of-type{font-size:clamp(18px,2vw,24px);line-height:1.5;color:var(--fg)}
+.chips{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{font-size:10px;letter-spacing:.16em;padding:9px 13px;border:1px solid var(--line);color:#c7c7c2}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:20;padding:10px 15px;background:#17191b;border:1px solid var(--line);font-size:10px;letter-spacing:.12em;color:#ccc;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#project,#about,#project .project-content{transition:none}}
+@media(max-width:700px){header{padding:20px}.topright{gap:6px}.topright .tag{display:none}.intro{left:20px;bottom:25px}.hint{display:none}.project-content{padding:0 18px}.gallery{display:block}.shot,.shot:nth-child(n){height:230px;margin-bottom:10px;min-height:0}.shot:nth-child(1){height:270px}.project-meta{display:block}.project-meta p{margin-top:14px}}
 </style>
 </head>
-
 <body>
-
+<div id="scene"></div>
 <header>
- <a class="logo" href="#home">ATIPIA<span>®</span></a>
- <nav>
-  <a href="#work">WORK</a>
-  <a href="#services">SERVICES</a>
-  <a href="#about">STUDIO</a>
-  <a href="#contact">CONTACT</a>
- </nav>
+  <div class="brand">ATIPIA<small>STUDIO</small></div>
+  <div class="topright">
+    <span class="tag">DESIGN</span><span class="tag">3D</span><span class="tag">CGI</span><span class="tag">MOTION</span>
+    <button id="aboutBtn" type="button" data-i18n="about">ABOUT</button>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </header>
+<div class="intro">
+  <h1>INTERACTIVE PROJECT ARCHIVE</h1>
+  <p data-i18n="intro">Gira el universo. Descubre los proyectos.<br>Selecciona una portada para entrar.</p>
+</div>
+<div class="hint" data-i18n="hint">CLIC + ARRASTRAR&nbsp;&nbsp; GIRAR<br>SCROLL&nbsp;&nbsp; ZOOM<br>CLIC EN UNA PORTADA&nbsp;&nbsp; EXPLORAR</div>
+<div id="toast"></div>
 
-<section class="hero" id="home">
- <div id="machine"></div>
- <div class="overlay">
-  <div class="eyebrow">INDEPENDENT CREATIVE STUDIO · DESIGN / 3D / MOTION</div>
-  <div class="hero-title">
-   <h1>ATIPIA<span>®</span></h1>
-   <p>DESIGN BEYOND THE ORDINARY.</p>
-   <div class="instructions">← MOVE THE CLAW → &nbsp; / &nbsp; CLICK TO DROP</div>
+<section id="project">
+  <div class="project-head"><div class="brand" style="font-size:15px">ATIPIA <span style="font-size:9px;letter-spacing:.4em">/ PROJECT</span></div><button id="back" type="button" data-i18n="back">← VOLVER A LA ESFERA</button></div>
+  <div class="project-content">
+    <div class="project-meta"><div><div class="num" id="pnum">01 / PROJECT</div><h2 id="ptitle">GEOTAB</h2></div><p id="pdesc"></p></div>
+    <div class="gallery" id="gallery"></div>
+    <div class="gallery-note" data-i18n="note">IMÁGENES · VIDEO · MOTION · DETALLES DEL PROYECTO</div>
   </div>
-  <div class="hero-bottom">
-   <span>01 — INTERACTIVE EXPERIENCE</span>
-   <button id="replay">RESTART ↻</button>
-   <span>SCROLL TO EXPLORE ↓</span>
+</section>
+
+<section id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="project-head"><div class="brand" style="font-size:15px">ATIPIA <span style="font-size:9px;letter-spacing:.4em">/ ABOUT</span></div><button id="aboutClose" type="button" data-i18n="close">CERRAR</button></div>
+  <div class="about-body">
+    <h2 id="aboutTitle" data-i18n="aboutTitle">Por qué Atipia</h2>
+    <p data-i18n="about1"></p>
+    <p data-i18n="about2"></p>
+    <ul class="chips">
+      <li data-i18n="c1"></li><li data-i18n="c2"></li><li data-i18n="c3"></li><li data-i18n="c4"></li><li data-i18n="c5"></li>
+    </ul>
   </div>
- </div>
 </section>
 
-<section class="content" id="work">
- <div class="heading">
-  <div class="eyebrow">01 / SELECTED WORK</div>
-  <h2>Made to<br>make a mark.</h2>
-  <p>A selection of creative projects, visual worlds and experiences.</p>
- </div>
- <div class="projects">
-  <article class="project"><div class="project-art">AT.</div><div class="project-label">BRAND EXPERIENCES</div></article>
-  <article class="project"><div class="project-art">02</div><div class="project-label">VISUAL WORLDS</div></article>
-  <article class="project"><div class="project-art">03</div><div class="project-label">MOTION IMAGERY</div></article>
- </div>
-</section>
-
-<section class="content" id="services">
- <div class="heading">
-  <div class="eyebrow">02 / WHAT WE DO</div>
-  <h2>From idea<br>to reality.</h2>
- </div>
- <div class="services-list">
-  <article><span>01</span><div><h3>Art Direction</h3><p>Concept development and creative direction.</p></div></article>
-  <article><span>02</span><div><h3>3D & CGI</h3><p>Modeling, lighting and photorealistic visualization.</p></div></article>
-  <article><span>03</span><div><h3>Spatial Design</h3><p>Exhibition stands, activations and brand experiences.</p></div></article>
-  <article><span>04</span><div><h3>Motion & Animation</h3><p>3D animation, audiovisual content and digital storytelling.</p></div></article>
- </div>
-</section>
-
-<section class="content about" id="about">
- <div class="about-symbol">A.</div>
- <div>
-  <div class="eyebrow">03 / THE STUDIO</div>
-  <h2>Different<br>by nature.</h2>
-  <p>Atipia starts with a simple idea: different doesn't need permission. An independent creative studio combining design, technology and visual thinking to create work with character.</p>
- </div>
-</section>
-
-<section class="contact" id="contact">
- <div class="eyebrow">04 / HAVE A PROJECT?</div>
- <h2>Let's make<br>something happen.</h2>
- <div class="contact-bottom">
-  <a href="mailto:ricardoayalaher@gmail.com">ricardoayalaher@gmail.com ↗</a>
- </div>
-</section>
-
-<footer>
- <a class="logo" href="#home">ATIPIA<span>®</span></a>
- <span>© 2026 ATIPIA STUDIO</span>
- <span>DESIGN BEYOND THE ORDINARY</span>
-</footer>
-
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
-const container=document.getElementById('machine');
-
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x080808);
-
-const camera=new THREE.PerspectiveCamera(
- 38,container.clientWidth/container.clientHeight,.1,100
-);
-camera.position.set(0,1.2,11);
-camera.lookAt(0,0,0);
-
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,container.clientHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.2;
-container.appendChild(renderer.domElement);
-
-// LIGHTING
-
-scene.add(new THREE.AmbientLight(0xffffff,1.4));
-
-const mainLight=new THREE.DirectionalLight(0xffffff,3);
-mainLight.position.set(3,7,5);
-mainLight.castShadow=true;
-scene.add(mainLight);
-
-const rim=new THREE.PointLight(0xd8ff3e,25,15);
-rim.position.set(-4,2,3);
-scene.add(rim);
-
-const blue=new THREE.PointLight(0x6688ff,20,12);
-blue.position.set(4,3,-3);
-scene.add(blue);
-
-// MATERIALS
-
-const chrome=new THREE.MeshStandardMaterial({
- color:0xbfc5ca,metalness:1,roughness:.19
-});
-
-const darkMetal=new THREE.MeshStandardMaterial({
- color:0x252a30,metalness:.9,roughness:.3
-});
-
-const acid=new THREE.MeshStandardMaterial({
- color:0xd8ff3e,emissive:0x526600,emissiveIntensity:.7
-});
-
-// HELPERS
-
-function box(parent,x,y,z,sx,sy,sz,mat){
- const mesh=new THREE.Mesh(
-  new THREE.BoxGeometry(sx,sy,sz),mat
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- parent.add(mesh);
- return mesh;
-}
-
-// MACHINE FRAME
-
-const frame=new THREE.Group();
-scene.add(frame);
-
-box(frame,-2.8,.2,0,.15,4.5,.4,chrome);
-box(frame,2.8,.2,0,.15,4.5,.4,chrome);
-box(frame,0,2.42,0,5.75,.16,.5,chrome);
-box(frame,0,-2.05,0,5.75,.2,4.1,darkMetal);
-
-// TOP RAIL
-
-box(frame,0,2.15,0,5.5,.1,.35,darkMetal);
-
-// FLOOR
-
-const floor=new THREE.Mesh(
- new THREE.BoxGeometry(5.5,.08,3.8),
- darkMetal
-);
-floor.position.y=-1.94;
-floor.receiveShadow=true;
-scene.add(floor);
-
-// GRID
-
-const grid=new THREE.GridHelper(5.5,22,0x555555,0x292929);
-grid.position.y=-1.89;
-scene.add(grid);
-
-// CLAW CARRIAGE
-
-const carriage=new THREE.Group();
-scene.add(carriage);
-
-box(carriage,0,0,0,.85,.22,.65,darkMetal);
-box(carriage,0,-.14,0,.4,.15,.4,chrome);
-
-// VERTICAL CABLE
-
-const cable=new THREE.Mesh(
- new THREE.CylinderGeometry(.035,.035,1,8),
- darkMetal
-);
-scene.add(cable);
-
-// PIXEL-STYLE METALLIC CLAW
-
-const claw=new THREE.Group();
-scene.add(claw);
-
-box(claw,0,0,0,.75,.28,.75,chrome);
-box(claw,0,-.22,0,.48,.2,.48,darkMetal);
-box(claw,0,.18,0,.25,.14,.25,acid);
-
-const fingers=[];
-
-for(let i=0;i<3;i++){
- const angle=i*Math.PI*2/3;
- const pivot=new THREE.Group();
-
- pivot.position.set(
-  Math.cos(angle)*.25,
-  -.2,
-  Math.sin(angle)*.25
- );
-
- claw.add(pivot);
-
- box(pivot,0,-.18,0,.19,.4,.19,chrome);
- box(pivot,0,-.39,.04,.2,.18,.25,chrome);
- box(pivot,0,-.51,.13,.28,.13,.2,darkMetal);
-
- fingers.push(pivot);
-}
-
-// OBJECT: YOUR GLB
-
-const prize=new THREE.Group();
-scene.add(prize);
-
-const initialPrizeY=-1.48;
-
-prize.position.set(0,initialPrizeY,0);
-
-function addPlaceholder(){
- box(prize,0,0,0,.72,.72,.72,acid);
- box(prize,0,.37,0,.35,.08,.35,chrome);
-}
-
-addPlaceholder();
-
-const loader=new GLTFLoader();
-
-loader.load('./assets/atipia-object.glb',(gltf)=>{
- const model=gltf.scene;
-
- const bounds=new THREE.Box3().setFromObject(model);
- const size=bounds.getSize(new THREE.Vector3());
- const center=bounds.getCenter(new THREE.Vector3());
-
- const scale=1.0/Math.max(size.x,size.y,size.z);
-
- model.scale.setScalar(scale);
- model.position.sub(center);
-
- prize.clear();
- prize.add(model);
-
- console.log('Atipia GLB loaded');
-},undefined,(error)=>{
- console.log('GLB not found. Using placeholder.');
-});
-
-// CONTROL
-
-let targetX=0;
-let clawX=0;
-let phase='ready';
-let timer=0;
-let fallVelocity=0;
-let prizeFalling=false;
-let round=0;
-
-const dropButton=document.getElementById('replay');
-
-function moveClaw(clientX){
- if(phase!=='ready')return;
-
- const rect=container.getBoundingClientRect();
- const normalized=(clientX-rect.left)/rect.width;
-
- targetX=THREE.MathUtils.clamp(
-  (normalized-.5)*5,
-  -2.25,2.25
- );
-}
-
-container.addEventListener('pointermove',e=>{
- if(e.pointerType==='mouse'||e.pointerType==='pen'){
-  moveClaw(e.clientX);
+/* ───────────── IDIOMAS / LANGUAGES ───────────── */
+const I18N={
+ es:{
+  intro:'Gira el universo. Descubre los proyectos.<br>Selecciona una portada para entrar.',
+  hint:'CLIC + ARRASTRAR&nbsp;&nbsp; GIRAR<br>SCROLL&nbsp;&nbsp; ZOOM<br>CLIC EN UNA PORTADA&nbsp;&nbsp; EXPLORAR',
+  back:'← VOLVER A LA ESFERA',
+  note:'IMÁGENES · VIDEO · MOTION · DETALLES DEL PROYECTO',
+  about:'ABOUT',close:'CERRAR',
+  aboutTitle:'Por qué Atipia',
+  about1:'Atipia Studio es un estudio creativo especializado en servicios audiovisuales 3D. Transformamos ideas, productos y conceptos en imágenes, animaciones y experiencias visuales diseñadas para capturar la atención y hacer que las marcas sean memorables.',
+  about2:'Combinamos dirección creativa, diseño, CGI, motion y visualización 3D para crear piezas con intención: desde renders de alto impacto y animación de producto hasta contenidos para campañas y experiencias de marca.',
+  c1:'RENDERS DE ALTO IMPACTO',c2:'ANIMACIÓN DE PRODUCTO',c3:'CAMPAÑAS',c4:'EXPERIENCIAS DE MARCA',c5:'MOTION Y CGI',
+  drag:'ARRASTRA PARA GIRAR LA ESFERA'
+ },
+ en:{
+  intro:'Spin the universe. Discover the projects.<br>Select a cover to enter.',
+  hint:'CLICK + DRAG&nbsp;&nbsp; ROTATE<br>SCROLL&nbsp;&nbsp; ZOOM<br>CLICK A COVER&nbsp;&nbsp; EXPLORE',
+  back:'← BACK TO THE SPHERE',
+  note:'PROJECT IMAGES · VIDEO · MOTION · DETAILS',
+  about:'ABOUT',close:'CLOSE',
+  aboutTitle:'Why Atipia',
+  about1:'Atipia Studio is a creative studio focused on 3D audiovisual services. We transform ideas, products and concepts into images, animation and visual experiences designed to capture attention and make brands memorable.',
+  about2:'We combine creative direction, design, CGI, motion and 3D visualization to create purposeful work, from high-impact renders and product animation to campaign content and brand experiences.',
+  c1:'HIGH-IMPACT RENDERS',c2:'PRODUCT ANIMATION',c3:'CAMPAIGNS',c4:'BRAND EXPERIENCES',c5:'MOTION & CGI',
+  drag:'DRAG TO SPIN THE SPHERE'
  }
-});
+};
+let lang='es';
+try{const s=localStorage.getItem('atipia-lang');if(s==='es'||s==='en')lang=s;else if(!/^es/i.test(navigator.language||'es'))lang='en';}catch(e){}
+const t=k=>I18N[lang][k];
+const $=s=>document.querySelector(s);
 
-container.addEventListener('pointerdown',e=>{
- if(e.target.closest('button'))return;
-
- if(phase==='ready'){
-  moveClaw(e.clientX);
-  drop();
- }
-});
-
-window.addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft'&&phase==='ready')
-  targetX=Math.max(-2.25,targetX-.25);
-
- if(e.key==='ArrowRight'&&phase==='ready')
-  targetX=Math.min(2.25,targetX+.25);
-
- if((e.code==='Space'||e.key==='Enter')&&phase==='ready'){
-  e.preventDefault();
-  drop();
- }
-});
-
-function drop(){
- if(phase!=='ready')return;
-
- phase='descend';
- timer=0;
- prizeFalling=false;
- fallVelocity=0;
+/* ───────────── ESCENA (esfera original, sin cambios) ───────────── */
+const host=$('#scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x08090b);
+scene.fog=new THREE.FogExp2(0x08090b,.025);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100); camera.position.set(0,0,12);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; host.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,1.35));
+const key=new THREE.DirectionalLight(0xe6e0d4,2.1);key.position.set(-4,7,8);scene.add(key);
+const fill=new THREE.PointLight(0x6685a0,18,30);fill.position.set(5,-2,4);scene.add(fill);
+const sphereGroup=new THREE.Group();scene.add(sphereGroup);
+const wire=new THREE.Mesh(new THREE.SphereGeometry(4.35,48,32),new THREE.MeshBasicMaterial({color:0x777d80,wireframe:true,transparent:true,opacity:.11}));sphereGroup.add(wire);
+const inner=new THREE.Mesh(new THREE.SphereGeometry(4.3,48,32),new THREE.MeshBasicMaterial({color:0x111519,transparent:true,opacity:.18,side:THREE.BackSide}));sphereGroup.add(inner);
+const projects=[
+ {name:'GEOTAB',sub:'STAND DESIGN / EXPO TRANSPORTE',desc:{es:'Diseño de espacio, visualización 3D y experiencia de marca para Expo Transporte.',en:'Space design, 3D visualization and brand experience for Expo Transporte.'},colors:['#0d2941','#17618a','#b1c4c9']},
+ {name:'PUERTO RICO',sub:'CHINCHORROS / EXPERIENCE SPACES',desc:{es:'Diseño de espacios y experiencias inspiradas en la cultura y arquitectura tradicional puertorriqueña.',en:'Spaces and experiences inspired by traditional Puerto Rican culture and architecture.'},colors:['#183b32','#c78d56','#e0b87e']},
+ {name:'SUBARU',sub:'JUNGLE EXPERIENCE',desc:{es:'Una experiencia de marca inmersiva con vegetación, materiales naturales y visualización 3D.',en:'An immersive brand experience with vegetation, natural materials and 3D visualization.'},colors:['#142d22','#526d45','#d1a95c']},
+ {name:'FOOH / CHEETOS',sub:'3D ANIMATION / CGI',desc:{es:'Concepto y producción de una intervención digital de gran escala.',en:'Concept and production of a large-scale digital intervention.'},colors:['#6b2512','#df6a22','#f5bc51']},
+ {name:'BRAND EXPERIENCES',sub:'SPATIAL DESIGN',desc:{es:'Conceptos espaciales, instalaciones y experiencias de marca.',en:'Spatial concepts, installations and brand experiences.'},colors:['#242a31','#8c9294','#d7d1c4']},
+ {name:'ART TOY',sub:'OBJECT DESIGN / 3D',desc:{es:'Diseño de objeto y exploración formal para fabricación digital.',en:'Object design and formal exploration for digital fabrication.'},colors:['#352a3d','#8c729c','#d6c4df']},
+ {name:'MOTION STUDIES',sub:'MOTION / CGI',desc:{es:'Exploraciones de movimiento, luz, materiales y composición.',en:'Explorations of movement, light, materials and composition.'},colors:['#142c3b','#32718a','#c0dce1']},
+ {name:'EXHIBITION DESIGN',sub:'ARCHITECTURE / 3D',desc:{es:'Diseño de espacios expositivos y visualización arquitectónica.',en:'Exhibition space design and architectural visualization.'},colors:['#34302a','#8d806a','#d4c7a9']},
+ {name:'DIGITAL WORLDS',sub:'3D / EXPERIMENTAL',desc:{es:'Mundos digitales y composiciones tridimensionales.',en:'Digital worlds and three-dimensional compositions.'},colors:['#1c2830','#49616d','#c5d1d1']},
+ {name:'CAMPAIGNS',sub:'CREATIVE / CGI',desc:{es:'Ideas visuales y campañas de comunicación.',en:'Visual ideas and communication campaigns.'},colors:['#33231f','#9a5945','#e6a77d']},
+ {name:'PRODUCT VISUALS',sub:'3D / PRODUCT',desc:{es:'Visualización de producto, materiales y luz.',en:'Product visualization, materials and light.'},colors:['#20252a','#6c7c83','#d5dadd']},
+ {name:'ENVIRONMENTS',sub:'SPATIAL / CGI',desc:{es:'Ambientes, escenarios y visualización 3D.',en:'Environments, scenes and 3D visualization.'},colors:['#252b24','#6a765d','#c2c7a9']}
+];
+function coverTexture(p,i){
+ const c=document.createElement('canvas');c.width=640;c.height=420;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,640,420);g.addColorStop(0,p.colors[0]);g.addColorStop(.55,p.colors[1]);g.addColorStop(1,p.colors[2]);x.fillStyle=g;x.fillRect(0,0,640,420);
+ x.globalAlpha=.42;for(let n=0;n<9;n++){x.strokeStyle=n%2?'#fff':'#000';x.lineWidth=2+n%3*2;x.beginPath();x.moveTo(n*88-60,0);x.lineTo(n*88+190,420);x.stroke();}
+ x.globalAlpha=.26;x.fillStyle='#050607';x.fillRect(35,35,570,350);
+ x.globalAlpha=1;x.fillStyle='#fff';x.font='500 42px Arial';x.fillText(String(i+1).padStart(2,'0'),38,82);x.font='600 32px Arial';x.fillText(p.name,38,345);x.font='14px Arial';x.fillText(p.sub,40,374);
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;return tx;
 }
+const cards=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+const golden=Math.PI*(3-Math.sqrt(5));
+projects.forEach((p,i)=>{
+ const y=1-((i+.5)/projects.length)*2;const r=Math.sqrt(1-y*y);const theta=golden*i;
+ const pos=new THREE.Vector3(Math.cos(theta)*r*4.38,y*4.38,Math.sin(theta)*r*4.38);
+ const group=new THREE.Group();group.position.copy(pos);group.lookAt(pos.clone().multiplyScalar(2));sphereGroup.add(group);
+ const tex=coverTexture(p,i);
+ const mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1.22,.8),mat);group.add(mesh);
+ const frame=new THREE.Mesh(new THREE.PlaneGeometry(1.29,.87),new THREE.MeshBasicMaterial({color:0xc3b99f,side:THREE.DoubleSide}));frame.position.z=-.012;group.add(frame);
+ mesh.userData.index=i;cards.push(mesh);
+});
+const stars=new THREE.BufferGeometry(),verts=[];for(let i=0;i<450;i++){verts.push((Math.random()-.5)*40,(Math.random()-.5)*25,(Math.random()-.5)*30-8)}stars.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0x87909a,size:.025,transparent:true,opacity:.35})));
 
-// ANIMATION LOOP
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let px=0,py=0;
+let toastTimer=null;
+function toast(k){const el=$('#toast');el.textContent=t(k);el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,2600)}
 
-const clock=new THREE.Clock();
+/* ───────────── INTERACCIÓN (esfera original) ───────────── */
+let down=false, moved=false, lastX=0,lastY=0,velX=0,velY=0,zoom=12,active=false;
+const start=(x,y)=>{down=true;moved=false;lastX=x;lastY=y;velX=velY=0};
+const move=(x,y)=>{if(!down||active)return;const dx=x-lastX,dy=y-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;sphereGroup.rotation.y+=dx*.006;sphereGroup.rotation.x+=dy*.004; sphereGroup.rotation.x=THREE.MathUtils.clamp(sphereGroup.rotation.x,-.65,.65);velX=dx*.0008;velY=dy*.0005;lastX=x;lastY=y};
+const end=()=>{down=false};
+const cv=renderer.domElement;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);start(e.clientX,e.clientY)});
+cv.addEventListener('pointermove',e=>{
+ move(e.clientX,e.clientY);
+ px=e.clientX/innerWidth*2-1;py=-(e.clientY/innerHeight)*2+1;
+ if(!down&&!active){pointer.set(px,py);raycaster.setFromCamera(pointer,camera);cv.style.cursor=raycaster.intersectObjects(cards).length?'pointer':''}
+});
+cv.addEventListener('pointerup',e=>{end();if(!moved){pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(cards);if(hits.length)openProject(hits[0].object.userData.index)}});
+cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{if(active)return;zoom=THREE.MathUtils.clamp(zoom+e.deltaY*.008,8,17);},{passive:true});
 
-function smooth(t){
- return t*t*(3-2*t);
+let currentProject=null,spin=null,openTimer=null;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const projEl=$('#project');
+function tweenTo(tx,ty,dur){spin={t0:performance.now(),dur,fx:sphereGroup.rotation.x,fy:sphereGroup.rotation.y,tx,ty}}
+function openProject(i){
+ if(active)return;
+ active=true;currentProject=i;const p=projects[i];
+ $('#pnum').textContent=String(i+1).padStart(2,'0')+' / PROJECT';$('#ptitle').textContent=p.name;$('#pdesc').textContent=p.desc[lang];
+ const gallery=$('#gallery');gallery.innerHTML='';
+ for(let n=0;n<6;n++){const d=document.createElement('div');d.className='shot';d.dataset.label=n===0?'01 / HERO RENDER':String(n+1).padStart(2,'0')+' / PROJECT VIEW';d.style.setProperty('--art',`linear-gradient(135deg,${p.colors[n%3]},${p.colors[(n+1)%3]},#111)`);gallery.appendChild(d)}
+ projEl.scrollTop=0;
+ const dur=1000;
+ if(!reduceMotion){
+  // gira la esfera para que la portada elegida mire al frente y acerca la cámara
+  const d=cards[i].parent.position.clone().normalize(),h=Math.hypot(d.x,d.z);
+  const tx=Math.atan2(d.y,h);let del=Math.atan2(-d.x,d.z)-sphereGroup.rotation.y;del=Math.atan2(Math.sin(del),Math.cos(del));
+  tweenTo(tx,sphereGroup.rotation.y+del,dur);zoom=6.5;
+ }
+ openTimer=setTimeout(()=>{projEl.classList.add('open');void projEl.offsetWidth;projEl.classList.add('show')},reduceMotion?0:dur*.7);
 }
+function closeProject(){
+ if(currentProject===null)return;
+ clearTimeout(openTimer);
+ projEl.classList.remove('show');
+ if(!reduceMotion){tweenTo(0,sphereGroup.rotation.y,700)}
+ zoom=12;
+ setTimeout(()=>{projEl.classList.remove('open');active=false;currentProject=null},reduceMotion?0:500);
+}
+$('#back').addEventListener('click',closeProject);
+
+/* About */
+const aboutEl=$('#about');
+function openAbout(){aboutEl.classList.add('open');void aboutEl.offsetWidth;aboutEl.classList.add('show');$('#aboutClose').focus()}
+function closeAbout(){aboutEl.classList.remove('show');setTimeout(()=>aboutEl.classList.remove('open'),reduceMotion?0:350);$('#aboutBtn').focus()}
+$('#aboutBtn').addEventListener('click',openAbout);
+$('#aboutClose').addEventListener('click',closeAbout);
+
+/* Idioma */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ if(currentProject!==null)$('#pdesc').textContent=projects[currentProject].desc[lang];
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('atipia-lang',lang)}catch(e){}applyLang()}));
+applyLang();
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(aboutEl.classList.contains('open'))closeAbout();else closeProject()}});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 
 function animate(){
  requestAnimationFrame(animate);
-
- const delta=Math.min(clock.getDelta(),.04);
- timer+=delta;
-
- // FOLLOW MOUSE
-
- if(phase==='ready'){
-  clawX=THREE.MathUtils.damp(clawX,targetX,5,delta);
- }
-
- carriage.position.x=clawX;
- claw.position.x=clawX;
-
- // DESCEND
-
- if(phase==='descend'){
-  const t=Math.min(timer/1.2,1);
-  claw.position.y=THREE.MathUtils.lerp(2,-.65,smooth(t));
-
-  if(t>=1){
-   phase='close';
-   timer=0;
-  }
- }
-
- // CLOSE FINGERS
-
- if(phase==='close'){
-  const t=Math.min(timer/.5,1);
-
-  fingers.forEach(f=>{
-   f.rotation.y=.48*smooth(t);
-  });
-
-  if(t>=1){
-   phase='lift';
-   timer=0;
-  }
- }
-
- // LIFT OBJECT
-
- if(phase==='lift'){
-  const t=Math.min(timer/1.5,1);
-  const p=smooth(t);
-
-  claw.position.y=THREE.MathUtils.lerp(-.65,2,p);
-  prize.position.x=clawX;
-  prize.position.y=THREE.MathUtils.lerp(initialPrizeY,.5,p);
-
-  if(t>=1){
-   phase='release';
-   timer=0;
-  }
- }
-
- // RELEASE OBJECT
-
- if(phase==='release'&&timer>.35){
-  fingers.forEach(f=>f.rotation.y=0);
-  prizeFalling=true;
-  fallVelocity=0;
-  phase='return';
-  timer=0;
- }
-
- // GRAVITY
-
- if(prizeFalling){
-  fallVelocity+=8*delta;
-  prize.position.y-=fallVelocity*delta;
-
-  if(prize.position.y<=initialPrizeY){
-   prize.position.y=initialPrizeY;
-   prizeFalling=false;
-  }
- }
-
- // RETURN CLAW
-
- if(phase==='return'){
-  const t=Math.min(timer/1.3,1);
-  claw.position.y=THREE.MathUtils.lerp(2,2.3,smooth(t));
-
-  if(t>=1){
-   phase='reset';
-   timer=0;
-  }
- }
-
- // NEW ROUND
-
- if(phase==='reset'&&timer>1.5){
-  round++;
-
-  // Return object to starting position
-  prize.position.set(
-   (Math.random()-.5)*.5,
-   initialPrizeY,
-   0
-  );
-
-  prize.rotation.set(0,0,0);
-
-  targetX=0;
-  clawX=0;
-  claw.position.y=2.3;
-  phase='ready';
-  timer=0;
- }
-
- // CABLE
-
- const cableLength=Math.max(.2,2.3-claw.position.y);
- cable.scale.y=cableLength;
- cable.position.set(
-  clawX,
-  (2.3+claw.position.y)/2,
-  0
- );
-
- // OBJECT ROTATION
-
- if(phase==='ready'||phase==='reset'){
-  prize.rotation.y+=delta*.35;
- }
-
- renderer.render(scene,camera);
+ if(!down&&!active){sphereGroup.rotation.y+=.0007;sphereGroup.rotation.y+=velX; sphereGroup.rotation.x=THREE.MathUtils.lerp(sphereGroup.rotation.x,0,.002);velX*=.96;velY*=.96}
+ if(spin){const k=Math.min(1,(performance.now()-spin.t0)/spin.dur),e=ease(k);sphereGroup.rotation.x=spin.fx+(spin.tx-spin.fx)*e;sphereGroup.rotation.y=spin.fy+(spin.ty-spin.fy)*e;if(k>=1)spin=null}
+ camera.position.z=THREE.MathUtils.lerp(camera.position.z,zoom,.06);
+ renderer.render(scene,camera)
 }
-
-// RESIZE
-
-function resize(){
- const w=container.clientWidth;
- const h=container.clientHeight;
-
- camera.aspect=w/h;
- camera.updateProjectionMatrix();
-
- renderer.setSize(w,h);
-}
-
-window.addEventListener('resize',resize);
-
-// RESTART
-
-dropButton.addEventListener('click',()=>{
- if(phase==='ready'){
-  drop();
- }
-});
-
 animate();
-
+setTimeout(()=>toast('drag'),800);
 </script>
-</body>
-</html>
+</body></html>
