@@ -3,302 +3,123 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATIPIA® — Creative Studio</title>
 
 <script type="importmap">
 {
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+ }
 }
 </script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap');
 
-:root {
-  --bg:#080808;
-  --white:#f1f0eb;
-  --muted:#999;
-  --acid:#d8ff3e;
-  --line:#292929;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#080808;color:#f1f0eb;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
 
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',Arial,sans-serif;
+header{
+ height:75px;padding:0 6%;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid #292929;
+ position:sticky;top:0;z-index:10;background:#080808ee
 }
-a {color:inherit;text-decoration:none}
+.logo{font-size:26px;font-weight:800;letter-spacing:-2px}
+.logo span{color:#d8ff3e}
+nav{display:flex;gap:30px;align-items:center}
+nav a,button{font-size:10px;letter-spacing:2px}
+nav a{color:#aaa}
+nav a:hover{color:#d8ff3e}
 
-header {
-  height:75px;
-  padding:0 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#080808ed;
-}
-.logo {font-size:25px;font-weight:800;letter-spacing:-.09em}
-.logo span {color:var(--acid)}
-nav {display:flex;gap:28px;align-items:center}
-nav a, #language {
-  font-size:10px;
-  letter-spacing:.13em;
-  color:#aaa;
-}
-nav a:hover {color:var(--acid)}
-#language {
-  background:none;
-  border:1px solid #444;
-  padding:9px 12px;
-  color:white;
-  cursor:pointer;
-}
-.menu {
-  display:none;
-  background:none;
-  color:white;
-  border:0;
-  font-size:25px;
-}
+.hero{height:850px;max-height:90vh;min-height:650px;position:relative;overflow:hidden}
+#machine{position:absolute;inset:0}
+#machine canvas{width:100%;height:100%;display:block}
 
-.hero {
-  height:min(850px,90svh);
-  min-height:650px;
-  position:relative;
-  overflow:hidden;
-  background:#080808;
+.overlay{
+ position:absolute;inset:0;padding:45px 7%;
+ display:flex;flex-direction:column;justify-content:space-between;
+ pointer-events:none
 }
-#machine {
-  position:absolute;
-  inset:0;
+.eyebrow{font-size:10px;letter-spacing:3px;color:#d8ff3e}
+.hero-title{margin:auto 0}
+.hero-title h1{
+ font-size:clamp(75px,13vw,165px);line-height:.8;
+ letter-spacing:-.11em;font-weight:800
 }
-#machine canvas {width:100%;height:100%;display:block}
+.hero-title h1 span{color:#d8ff3e}
+.hero-title p{font-size:10px;letter-spacing:3px;margin-top:25px}
+.instructions{
+ font-size:10px;letter-spacing:2px;color:#d8ff3e;
+ margin-top:22px
+}
+.hero-bottom{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:9px;letter-spacing:2px;color:#ccc;gap:15px
+}
+.hero-bottom button{
+ padding:13px 18px;background:#d8ff3e;color:#080808;
+ border:0;cursor:pointer;font-weight:700
+}
+section.content{padding:110px 8%;border-top:1px solid #292929}
+.heading{margin-bottom:55px}
+.heading h2,.about h2,.contact h2{
+ font-size:clamp(55px,8vw,95px);line-height:.9;
+ letter-spacing:-.09em;margin-top:20px
+}
+.heading p,.about p{color:#999;font-size:14px;line-height:1.8;margin-top:25px;max-width:550px}
 
-.overlay {
-  position:absolute;
-  inset:0;
-  padding:50px 7%;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  pointer-events:none;
+.projects{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.project{
+ min-height:380px;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#444,#141414 70%);position:relative
 }
-.eyebrow {
-  color:var(--acid);
-  font-size:10px;
-  letter-spacing:.18em;
-}
-.hero-title {margin-top:auto;margin-bottom:auto}
-.hero-title h1 {
-  font-size:clamp(75px,13vw,165px);
-  line-height:.8;
-  letter-spacing:-.11em;
-  font-weight:800;
-  text-shadow:0 5px 35px #000;
-}
-.hero-title h1 span {color:var(--acid)}
-.hero-title p {
-  margin-top:25px;
-  font-size:10px;
-  letter-spacing:.2em;
-}
-.hero-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  font-size:9px;
-  letter-spacing:.13em;
-  color:#ccc;
-  pointer-events:auto;
-}
-.hero-bottom button {
-  background:#111c;
-  color:var(--acid);
-  border:1px solid #555;
-  padding:13px 18px;
-  cursor:pointer;
-  font:inherit;
-}
-.hero-bottom button:hover {
-  background:var(--acid);
-  color:#080808;
-}
+.project:nth-child(2){margin-top:70px;background:radial-gradient(circle,#62503e,#141414)}
+.project:nth-child(3){grid-column:1/-1;background:radial-gradient(circle,#294239,#111)}
+.project-art{font-size:clamp(100px,18vw,220px);font-weight:800;color:#d8ff3e}
+.project-label{position:absolute;bottom:20px;left:25px;font-size:12px}
+.project-label small{display:block;color:#aaa;margin-top:7px}
 
-section.content {
-  padding:110px 8%;
-  border-top:1px solid var(--line);
+.services-list{border-top:1px solid #292929}
+.services-list article{
+ display:grid;grid-template-columns:60px 1fr;
+ padding:30px 0;border-bottom:1px solid #292929
 }
-.heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-bottom:55px;
-}
-.heading h2,.about h2,.contact h2 {
-  font-size:clamp(55px,8vw,95px);
-  line-height:.9;
-  letter-spacing:-.09em;
-  margin-top:20px;
-}
-.heading>p {
-  max-width:270px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-.projects {
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:18px;
-}
-.project {
-  min-height:390px;
-  background:radial-gradient(circle at center,#444,#151515 70%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
-}
-.project:nth-child(2) {
-  background:radial-gradient(circle at center,#62503e,#141414 70%);
-  margin-top:80px;
-}
-.project:nth-child(3) {
-  grid-column:1/-1;
-  min-height:330px;
-  background:radial-gradient(circle at center,#294239,#111 70%);
-}
-.project-art {
-  font-size:clamp(100px,18vw,220px);
-  font-weight:800;
-  color:var(--acid);
-  letter-spacing:-.12em;
-}
-.project-label {
-  position:absolute;
-  bottom:22px;
-  left:25px;
-  font-size:12px;
-  letter-spacing:.12em;
-}
-.project-label small {
-  display:block;
-  color:#aaa;
-  font-size:9px;
-  margin-top:7px;
-}
-.services-list {border-top:1px solid var(--line)}
-.services-list article {
-  padding:30px 0;
-  border-bottom:1px solid var(--line);
-  display:grid;
-  grid-template-columns:60px 1fr;
-}
-.services-list article>span {color:var(--acid);font-size:11px}
-.services-list h3 {font-size:27px;margin-bottom:8px}
-.services-list p {color:var(--muted);font-size:13px}
+.services-list article>span{color:#d8ff3e}
+.services-list h3{font-size:27px;margin-bottom:8px}
+.services-list p{color:#999;font-size:13px}
 
-.about {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:70px;
-  align-items:center;
-}
-.about-symbol {
-  background:var(--acid);
-  color:#080808;
-  min-height:390px;
-  display:grid;
-  place-items:center;
-  font-size:300px;
-  font-weight:800;
-  letter-spacing:-.15em;
-}
-.about p {
-  margin-top:25px;
-  font-size:17px;
-  line-height:1.6;
-  color:#ccc;
-}
-.contact {
-  background:var(--acid);
-  color:#080808;
-  padding:110px 8%;
-}
-.contact .eyebrow {color:#444e1d}
-.contact h2 {
-  font-size:clamp(60px,10vw,130px);
-  margin:35px 0 60px;
-}
-.contact-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:20px;
-  border-top:1px solid #82932f;
-  padding-top:25px;
-}
-.contact-bottom a {
-  font-size:clamp(17px,3vw,29px);
-  border-bottom:1px solid;
-}
-.contact-bottom span {
-  font-size:9px;
-  letter-spacing:.15em;
-}
-footer {
-  padding:35px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:#999;
-  font-size:9px;
-  letter-spacing:.1em;
-}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-symbol{background:#d8ff3e;color:#080808;min-height:380px;display:grid;place-items:center;font-size:250px;font-weight:800}
 
-@media(max-width:700px) {
-  header {height:65px}
-  .menu {display:block}
-  nav {
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    right:0;
-    padding:25px;
-    background:#111;
-    flex-direction:column;
-    align-items:flex-start;
-  }
-  nav.open {display:flex}
-  .hero {height:760px;min-height:650px}
-  .overlay {padding:35px 6%}
-  .hero-title h1 {font-size:18vw}
-  .hero-bottom {flex-wrap:wrap}
-  section.content {padding:80px 7%}
-  .heading {flex-direction:column;align-items:flex-start}
-  .projects {grid-template-columns:1fr}
-  .project,.project:nth-child(2) {min-height:300px;margin-top:0}
-  .project:nth-child(3) {grid-column:auto}
-  .about {grid-template-columns:1fr;gap:35px}
-  .about-symbol {min-height:280px;font-size:220px}
-  .contact {padding:80px 7%}
-  .contact-bottom {flex-direction:column;align-items:flex-start}
-  footer {flex-direction:column;align-items:flex-start;gap:20px}
+.contact{background:#d8ff3e;color:#080808;padding:110px 8%}
+.contact .eyebrow{color:#555}
+.contact h2{font-size:clamp(60px,10vw,130px);margin:35px 0 60px}
+.contact-bottom{border-top:1px solid #82932f;padding-top:25px}
+.contact-bottom a{font-size:clamp(18px,3vw,30px)}
+
+footer{padding:35px 6%;display:flex;justify-content:space-between;color:#999;font-size:10px}
+
+@media(max-width:700px){
+ header{height:65px}
+ nav{gap:13px}
+ nav a{font-size:8px}
+ .hero{height:760px}
+ .overlay{padding:35px 6%}
+ .hero-title h1{font-size:18vw}
+ .hero-bottom{flex-wrap:wrap}
+ section.content{padding:75px 7%}
+ .projects{grid-template-columns:1fr}
+ .project:nth-child(2){margin-top:0}
+ .project:nth-child(3){grid-column:auto}
+ .about{grid-template-columns:1fr}
+ .about-symbol{min-height:270px}
+ .contact{padding:80px 7%}
+ footer{gap:20px;flex-wrap:wrap}
 }
 </style>
 </head>
@@ -306,424 +127,488 @@ footer {
 <body>
 
 <header>
-  <a href="#home" class="logo">ATIPIA<span>®</span></a>
-  <button class="menu" id="menu">☰</button>
-  <nav id="nav">
-    <a href="#work" data-es="PROYECTOS" data-en="WORK">WORK</a>
-    <a href="#services" data-es="SERVICIOS" data-en="SERVICES">SERVICES</a>
-    <a href="#about" data-es="ESTUDIO" data-en="STUDIO">STUDIO</a>
-    <a href="#contact" data-es="CONTACTO" data-en="CONTACT">CONTACT</a>
-    <button id="language">EN / ES</button>
-  </nav>
+ <a class="logo" href="#home">ATIPIA<span>®</span></a>
+ <nav>
+  <a href="#work">WORK</a>
+  <a href="#services">SERVICES</a>
+  <a href="#about">STUDIO</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
 </header>
 
-<main>
-
 <section class="hero" id="home">
-  <div id="machine"></div>
-
-  <div class="overlay">
-    <div class="eyebrow">INDEPENDENT CREATIVE STUDIO · DESIGN / 3D / MOTION</div>
-
-    <div class="hero-title">
-      <h1>ATIPIA<span>®</span></h1>
-      <p>DESIGN BEYOND THE ORDINARY.</p>
-    </div>
-
-    <div class="hero-bottom">
-      <span>01 — CREATIVE EXPERIMENT</span>
-      <button id="replay">↻ REPLAY EXPERIENCE</button>
-      <a href="#work">EXPLORE STUDIO ↓</a>
-    </div>
+ <div id="machine"></div>
+ <div class="overlay">
+  <div class="eyebrow">INDEPENDENT CREATIVE STUDIO · DESIGN / 3D / MOTION</div>
+  <div class="hero-title">
+   <h1>ATIPIA<span>®</span></h1>
+   <p>DESIGN BEYOND THE ORDINARY.</p>
+   <div class="instructions">← MOVE THE CLAW → &nbsp; / &nbsp; CLICK TO DROP</div>
   </div>
+  <div class="hero-bottom">
+   <span>01 — INTERACTIVE EXPERIENCE</span>
+   <button id="replay">RESTART ↻</button>
+   <span>SCROLL TO EXPLORE ↓</span>
+  </div>
+ </div>
 </section>
 
 <section class="content" id="work">
-  <div class="heading">
-    <div>
-      <div class="eyebrow">01 / SELECTED WORK</div>
-      <h2 data-es="Hecho para<br>dejar huella." data-en="Made to<br>make a mark.">Made to<br>make a mark.</h2>
-    </div>
-    <p data-es="Una selección de proyectos, mundos visuales y experiencias." data-en="A selection of creative projects, visual worlds and experiences.">A selection of creative projects, visual worlds and experiences.</p>
-  </div>
-
-  <div class="projects">
-    <article class="project">
-      <div class="project-art">AT.</div>
-      <div class="project-label">BRAND EXPERIENCES<small>SPATIAL DESIGN / BTL / 3D</small></div>
-    </article>
-    <article class="project">
-      <div class="project-art">02</div>
-      <div class="project-label">VISUAL WORLDS<small>ART DIRECTION / CGI</small></div>
-    </article>
-    <article class="project">
-      <div class="project-art">03</div>
-      <div class="project-label">MOTION IMAGERY<small>ANIMATION / VFX</small></div>
-    </article>
-  </div>
-  <p style="font-size:9px;color:#888;margin-top:20px">
-    PROJECT VISUALS ARE TEMPORARY PLACEHOLDERS.
-  </p>
+ <div class="heading">
+  <div class="eyebrow">01 / SELECTED WORK</div>
+  <h2>Made to<br>make a mark.</h2>
+  <p>A selection of creative projects, visual worlds and experiences.</p>
+ </div>
+ <div class="projects">
+  <article class="project"><div class="project-art">AT.</div><div class="project-label">BRAND EXPERIENCES</div></article>
+  <article class="project"><div class="project-art">02</div><div class="project-label">VISUAL WORLDS</div></article>
+  <article class="project"><div class="project-art">03</div><div class="project-label">MOTION IMAGERY</div></article>
+ </div>
 </section>
 
 <section class="content" id="services">
-  <div class="heading">
-    <div>
-      <div class="eyebrow">02 / WHAT WE DO</div>
-      <h2 data-es="De la idea<br>a la realidad." data-en="From idea<br>to reality.">From idea<br>to reality.</h2>
-    </div>
-    <p data-es="Pensamiento creativo conectado con diseño, tecnología y producción." data-en="Creative thinking connected to design, technology and production.">Creative thinking connected to design, technology and production.</p>
-  </div>
-
-  <div class="services-list">
-    <article><span>01</span><div><h3>Art Direction</h3><p data-es="Conceptualización, lenguaje visual y dirección creativa." data-en="Concept development, visual language and creative direction.">Concept development, visual language and creative direction.</p></div></article>
-    <article><span>02</span><div><h3>3D & CGI</h3><p data-es="Modelado, iluminación, materiales y visualización fotorrealista." data-en="Modeling, lighting, materials and photorealistic visualization.">Modeling, lighting, materials and photorealistic visualization.</p></div></article>
-    <article><span>03</span><div><h3>Spatial Design</h3><p data-es="Stands, espacios efímeros, activaciones y experiencias de marca." data-en="Exhibition stands, temporary spaces, activations and brand experiences.">Exhibition stands, temporary spaces, activations and brand experiences.</p></div></article>
-    <article><span>04</span><div><h3>Motion & Animation</h3><p data-es="Animación 3D, contenido audiovisual y narrativa digital." data-en="3D animation, audiovisual content and digital storytelling.">3D animation, audiovisual content and digital storytelling.</p></div></article>
-  </div>
+ <div class="heading">
+  <div class="eyebrow">02 / WHAT WE DO</div>
+  <h2>From idea<br>to reality.</h2>
+ </div>
+ <div class="services-list">
+  <article><span>01</span><div><h3>Art Direction</h3><p>Concept development and creative direction.</p></div></article>
+  <article><span>02</span><div><h3>3D & CGI</h3><p>Modeling, lighting and photorealistic visualization.</p></div></article>
+  <article><span>03</span><div><h3>Spatial Design</h3><p>Exhibition stands, activations and brand experiences.</p></div></article>
+  <article><span>04</span><div><h3>Motion & Animation</h3><p>3D animation, audiovisual content and digital storytelling.</p></div></article>
+ </div>
 </section>
 
 <section class="content about" id="about">
-  <div class="about-symbol">A.</div>
-  <div>
-    <div class="eyebrow">03 / THE STUDIO</div>
-    <h2 data-es="Diferentes<br>por naturaleza." data-en="Different<br>by nature.">Different<br>by nature.</h2>
-    <p data-es="Atipia nace de una idea simple: lo diferente no necesita permiso. Somos un estudio creativo independiente que combina diseño, tecnología y pensamiento visual para crear propuestas con carácter." data-en="Atipia starts with a simple idea: different doesn't need permission. We are an independent creative studio combining design, technology and visual thinking to create work with character.">Atipia starts with a simple idea: different doesn't need permission. We are an independent creative studio combining design, technology and visual thinking to create work with character.</p>
-  </div>
+ <div class="about-symbol">A.</div>
+ <div>
+  <div class="eyebrow">03 / THE STUDIO</div>
+  <h2>Different<br>by nature.</h2>
+  <p>Atipia starts with a simple idea: different doesn't need permission. An independent creative studio combining design, technology and visual thinking to create work with character.</p>
+ </div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="eyebrow">04 / HAVE A PROJECT?</div>
-  <h2 data-es="Hagamos que<br>pase algo." data-en="Let's make<br>something happen.">Let's make<br>something happen.</h2>
-  <div class="contact-bottom">
-    <a href="mailto:ricardoayalaher@gmail.com">ricardoayalaher@gmail.com ↗</a>
-    <span>PROJECTS · COLLABORATIONS · IDEAS</span>
-  </div>
+ <div class="eyebrow">04 / HAVE A PROJECT?</div>
+ <h2>Let's make<br>something happen.</h2>
+ <div class="contact-bottom">
+  <a href="mailto:ricardoayalaher@gmail.com">ricardoayalaher@gmail.com ↗</a>
+ </div>
 </section>
 
-</main>
-
 <footer>
-  <a href="#home" class="logo">ATIPIA<span>®</span></a>
-  <span>© <span id="year"></span> ATIPIA STUDIO</span>
-  <a href="mailto:ricardoayalaher@gmail.com">LET'S TALK ↗</a>
+ <a class="logo" href="#home">ATIPIA<span>®</span></a>
+ <span>© 2026 ATIPIA STUDIO</span>
+ <span>DESIGN BEYOND THE ORDINARY</span>
 </footer>
 
 <script type="module">
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
-const container = document.getElementById('machine');
+const container=document.getElementById('machine');
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x080808);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x080808);
 
-const camera = new THREE.PerspectiveCamera(
-  38, container.clientWidth/container.clientHeight, 0.1, 100
+const camera=new THREE.PerspectiveCamera(
+ 38,container.clientWidth/container.clientHeight,.1,100
 );
-camera.position.set(4.5, 2.6, 10);
+camera.position.set(0,1.2,11);
 camera.lookAt(0,0,0);
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(container.clientWidth,container.clientHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
+renderer.shadowMap.enabled=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
 container.appendChild(renderer.domElement);
 
-// LIGHTS
+// LIGHTING
 
-scene.add(new THREE.AmbientLight(0xffffff,1.1));
+scene.add(new THREE.AmbientLight(0xffffff,1.4));
 
-const light = new THREE.DirectionalLight(0xffffff,3);
-light.position.set(4,7,5);
-light.castShadow = true;
-scene.add(light);
+const mainLight=new THREE.DirectionalLight(0xffffff,3);
+mainLight.position.set(3,7,5);
+mainLight.castShadow=true;
+scene.add(mainLight);
 
-const green = new THREE.PointLight(0xd8ff3e,25,12);
-green.position.set(-3,2,3);
-scene.add(green);
+const rim=new THREE.PointLight(0xd8ff3e,25,15);
+rim.position.set(-4,2,3);
+scene.add(rim);
 
-const blue = new THREE.PointLight(0x6688ff,15,10);
-blue.position.set(3,3,-3);
+const blue=new THREE.PointLight(0x6688ff,20,12);
+blue.position.set(4,3,-3);
 scene.add(blue);
 
 // MATERIALS
 
-const steel = new THREE.MeshStandardMaterial({
-  color:0x85898c,metalness:0.9,roughness:0.25
+const chrome=new THREE.MeshStandardMaterial({
+ color:0xbfc5ca,metalness:1,roughness:.19
 });
 
-const blackSteel = new THREE.MeshStandardMaterial({
-  color:0x202428,metalness:0.85,roughness:0.3
+const darkMetal=new THREE.MeshStandardMaterial({
+ color:0x252a30,metalness:.9,roughness:.3
 });
 
-const neon = new THREE.MeshStandardMaterial({
-  color:0xd8ff3e,emissive:0x829c20,emissiveIntensity:1.5
+const acid=new THREE.MeshStandardMaterial({
+ color:0xd8ff3e,emissive:0x526600,emissiveIntensity:.7
 });
 
-function cube(parent,x,y,z,sx,sy,sz,material) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(sx,sy,sz),material
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-  return mesh;
+// HELPERS
+
+function box(parent,x,y,z,sx,sy,sz,mat){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(sx,sy,sz),mat
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
 }
 
 // MACHINE FRAME
 
-const machine = new THREE.Group();
-scene.add(machine);
+const frame=new THREE.Group();
+scene.add(frame);
 
-cube(machine,0,3.4,0,5.8,.25,.4,blackSteel);
-cube(machine,-2.7,1.65,0,.25,3.5,.4,steel);
-cube(machine,2.7,1.65,0,.25,3.5,.4,steel);
-cube(machine,0,3.58,0,1.3,.12,.55,steel);
-cube(machine,0,3.7,0,.5,.12,.3,neon);
+box(frame,-2.8,.2,0,.15,4.5,.4,chrome);
+box(frame,2.8,.2,0,.15,4.5,.4,chrome);
+box(frame,0,2.42,0,5.75,.16,.5,chrome);
+box(frame,0,-2.05,0,5.75,.2,4.1,darkMetal);
+
+// TOP RAIL
+
+box(frame,0,2.15,0,5.5,.1,.35,darkMetal);
 
 // FLOOR
 
-const floor = new THREE.Mesh(
-  new THREE.BoxGeometry(5.8,.2,4),
-  blackSteel
+const floor=new THREE.Mesh(
+ new THREE.BoxGeometry(5.5,.08,3.8),
+ darkMetal
 );
-floor.position.y = -2.1;
-floor.receiveShadow = true;
+floor.position.y=-1.94;
+floor.receiveShadow=true;
 scene.add(floor);
 
-const grid = new THREE.GridHelper(5.8,24,0x555555,0x292929);
-grid.position.y = -1.99;
+// GRID
+
+const grid=new THREE.GridHelper(5.5,22,0x555555,0x292929);
+grid.position.y=-1.89;
 scene.add(grid);
 
-// CABLE
+// CLAW CARRIAGE
 
-const cable = new THREE.Mesh(
-  new THREE.CylinderGeometry(.035,.035,1,8),
-  blackSteel
+const carriage=new THREE.Group();
+scene.add(carriage);
+
+box(carriage,0,0,0,.85,.22,.65,darkMetal);
+box(carriage,0,-.14,0,.4,.15,.4,chrome);
+
+// VERTICAL CABLE
+
+const cable=new THREE.Mesh(
+ new THREE.CylinderGeometry(.035,.035,1,8),
+ darkMetal
 );
 scene.add(cable);
 
-// PIXEL CLAW
+// PIXEL-STYLE METALLIC CLAW
 
-const claw = new THREE.Group();
+const claw=new THREE.Group();
 scene.add(claw);
 
-cube(claw,0,0,0,.8,.3,.8,steel);
-cube(claw,0,-.22,0,.48,.2,.48,blackSteel);
-cube(claw,0,.21,0,.24,.15,.24,neon);
+box(claw,0,0,0,.75,.28,.75,chrome);
+box(claw,0,-.22,0,.48,.2,.48,darkMetal);
+box(claw,0,.18,0,.25,.14,.25,acid);
 
 const fingers=[];
 
 for(let i=0;i<3;i++){
-  const angle=i*Math.PI*2/3;
-  const pivot=new THREE.Group();
+ const angle=i*Math.PI*2/3;
+ const pivot=new THREE.Group();
 
-  pivot.position.set(
-    Math.cos(angle)*.28,-.2,
-    Math.sin(angle)*.28
-  );
+ pivot.position.set(
+  Math.cos(angle)*.25,
+  -.2,
+  Math.sin(angle)*.25
+ );
 
-  claw.add(pivot);
+ claw.add(pivot);
 
-  cube(pivot,0,-.18,0,.22,.42,.22,steel);
-  cube(pivot,0,-.42,.06,.22,.22,.38,blackSteel);
-  cube(pivot,0,-.55,.14,.3,.12,.28,neon);
+ box(pivot,0,-.18,0,.19,.4,.19,chrome);
+ box(pivot,0,-.39,.04,.2,.18,.25,chrome);
+ box(pivot,0,-.51,.13,.28,.13,.2,darkMetal);
 
-  fingers.push(pivot);
+ fingers.push(pivot);
 }
 
-// OBJECT: TEMPORARY MODEL OR YOUR GLB
+// OBJECT: YOUR GLB
 
-const object = new THREE.Group();
-scene.add(object);
+const prize=new THREE.Group();
+scene.add(prize);
 
-const loader = new GLTFLoader();
+const initialPrizeY=-1.48;
 
-let hasGLB = false;
+prize.position.set(0,initialPrizeY,0);
 
-loader.load(
-  './assets/atipia-object.glb',
-  (gltf)=>{
-    const model=gltf.scene;
-    const bounds=new THREE.Box3().setFromObject(model);
-    const size=bounds.getSize(new THREE.Vector3());
-    const center=bounds.getCenter(new THREE.Vector3());
+function addPlaceholder(){
+ box(prize,0,0,0,.72,.72,.72,acid);
+ box(prize,0,.37,0,.35,.08,.35,chrome);
+}
 
-    const maxSize=Math.max(size.x,size.y,size.z);
-    model.scale.setScalar(1.0/maxSize);
-    model.position.sub(center);
+addPlaceholder();
 
-    object.clear();
-    object.add(model);
-    hasGLB=true;
-  },
-  undefined,
-  (error)=>{
-    console.log('Using temporary voxel object.');
-    cube(object,0,0,0,.75,.75,.75,neon);
-  }
-);
+const loader=new GLTFLoader();
 
-// ANIMATION
+loader.load('./assets/atipia-object.glb',(gltf)=>{
+ const model=gltf.scene;
 
-let phase='idle';
+ const bounds=new THREE.Box3().setFromObject(model);
+ const size=bounds.getSize(new THREE.Vector3());
+ const center=bounds.getCenter(new THREE.Vector3());
+
+ const scale=1.0/Math.max(size.x,size.y,size.z);
+
+ model.scale.setScalar(scale);
+ model.position.sub(center);
+
+ prize.clear();
+ prize.add(model);
+
+ console.log('Atipia GLB loaded');
+},undefined,(error)=>{
+ console.log('GLB not found. Using placeholder.');
+});
+
+// CONTROL
+
+let targetX=0;
+let clawX=0;
+let phase='ready';
 let timer=0;
-let falling=false;
-let velocity=0;
+let fallVelocity=0;
+let prizeFalling=false;
+let round=0;
 
-const initialY=-1.35;
+const dropButton=document.getElementById('replay');
 
-object.position.set(0,initialY,.15);
-claw.position.set(0,2.3,0);
+function moveClaw(clientX){
+ if(phase!=='ready')return;
 
-function smooth(t){
-  return t*t*(3-2*t);
+ const rect=container.getBoundingClientRect();
+ const normalized=(clientX-rect.left)/rect.width;
+
+ targetX=THREE.MathUtils.clamp(
+  (normalized-.5)*5,
+  -2.25,2.25
+ );
 }
 
-function replay(){
-  phase='descend';
-  timer=0;
-  falling=false;
-  velocity=0;
+container.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse'||e.pointerType==='pen'){
+  moveClaw(e.clientX);
+ }
+});
 
-  object.position.set(0,initialY,.15);
-  object.rotation.set(0,0,0);
+container.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button'))return;
 
-  fingers.forEach(f=>f.rotation.set(0,0,0));
+ if(phase==='ready'){
+  moveClaw(e.clientX);
+  drop();
+ }
+});
+
+window.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'&&phase==='ready')
+  targetX=Math.max(-2.25,targetX-.25);
+
+ if(e.key==='ArrowRight'&&phase==='ready')
+  targetX=Math.min(2.25,targetX+.25);
+
+ if((e.code==='Space'||e.key==='Enter')&&phase==='ready'){
+  e.preventDefault();
+  drop();
+ }
+});
+
+function drop(){
+ if(phase!=='ready')return;
+
+ phase='descend';
+ timer=0;
+ prizeFalling=false;
+ fallVelocity=0;
 }
 
-document.getElementById('replay').addEventListener('click',replay);
+// ANIMATION LOOP
 
 const clock=new THREE.Clock();
 
-function animate(){
-  requestAnimationFrame(animate);
-
-  const delta=Math.min(clock.getDelta(),.04);
-  timer+=delta;
-
-  if(phase==='descend'){
-    const t=Math.min(timer/2,1);
-    claw.position.y=THREE.MathUtils.lerp(2.3,-.05,smooth(t));
-
-    if(t>=1){phase='close';timer=0;}
-  }
-
-  if(phase==='close'){
-    const t=Math.min(timer/.7,1);
-    fingers.forEach(f=>f.rotation.y=.35*smooth(t));
-
-    if(t>=1){phase='lift';timer=0;}
-  }
-
-  if(phase==='lift'){
-    const t=Math.min(timer/1.8,1);
-    const p=smooth(t);
-
-    claw.position.y=THREE.MathUtils.lerp(-.05,1.7,p);
-    object.position.y=THREE.MathUtils.lerp(initialY,.65,p);
-
-    if(t>=1){phase='release';timer=0;}
-  }
-
-  if(phase==='release' && timer>.5){
-    fingers.forEach(f=>f.rotation.y=0);
-    falling=true;
-    velocity=0;
-    phase='return';
-    timer=0;
-  }
-
-  if(falling){
-    velocity+=9.8*delta;
-    object.position.y-=velocity*delta;
-
-    if(object.position.y<=initialY){
-      object.position.y=initialY;
-      falling=false;
-    }
-  }
-
-  if(phase==='return'){
-    const t=Math.min(timer/1.8,1);
-    claw.position.y=THREE.MathUtils.lerp(1.7,2.3,smooth(t));
-
-    if(t>=1)phase='idle';
-  }
-
-  // CABLE LENGTH
-  const length=Math.max(.1,3.4-claw.position.y);
-  cable.scale.y=length;
-  cable.position.set(0,(3.4+claw.position.y)/2,0);
-
-  // OBJECT ROTATION
-  if(!falling && phase!=='lift'){
-    object.rotation.y+=delta*.18;
-  }
-
-  renderer.render(scene,camera);
+function smooth(t){
+ return t*t*(3-2*t);
 }
 
-// RESPONSIVE CAMERA
+function animate(){
+ requestAnimationFrame(animate);
+
+ const delta=Math.min(clock.getDelta(),.04);
+ timer+=delta;
+
+ // FOLLOW MOUSE
+
+ if(phase==='ready'){
+  clawX=THREE.MathUtils.damp(clawX,targetX,5,delta);
+ }
+
+ carriage.position.x=clawX;
+ claw.position.x=clawX;
+
+ // DESCEND
+
+ if(phase==='descend'){
+  const t=Math.min(timer/1.2,1);
+  claw.position.y=THREE.MathUtils.lerp(2,-.65,smooth(t));
+
+  if(t>=1){
+   phase='close';
+   timer=0;
+  }
+ }
+
+ // CLOSE FINGERS
+
+ if(phase==='close'){
+  const t=Math.min(timer/.5,1);
+
+  fingers.forEach(f=>{
+   f.rotation.y=.48*smooth(t);
+  });
+
+  if(t>=1){
+   phase='lift';
+   timer=0;
+  }
+ }
+
+ // LIFT OBJECT
+
+ if(phase==='lift'){
+  const t=Math.min(timer/1.5,1);
+  const p=smooth(t);
+
+  claw.position.y=THREE.MathUtils.lerp(-.65,2,p);
+  prize.position.x=clawX;
+  prize.position.y=THREE.MathUtils.lerp(initialPrizeY,.5,p);
+
+  if(t>=1){
+   phase='release';
+   timer=0;
+  }
+ }
+
+ // RELEASE OBJECT
+
+ if(phase==='release'&&timer>.35){
+  fingers.forEach(f=>f.rotation.y=0);
+  prizeFalling=true;
+  fallVelocity=0;
+  phase='return';
+  timer=0;
+ }
+
+ // GRAVITY
+
+ if(prizeFalling){
+  fallVelocity+=8*delta;
+  prize.position.y-=fallVelocity*delta;
+
+  if(prize.position.y<=initialPrizeY){
+   prize.position.y=initialPrizeY;
+   prizeFalling=false;
+  }
+ }
+
+ // RETURN CLAW
+
+ if(phase==='return'){
+  const t=Math.min(timer/1.3,1);
+  claw.position.y=THREE.MathUtils.lerp(2,2.3,smooth(t));
+
+  if(t>=1){
+   phase='reset';
+   timer=0;
+  }
+ }
+
+ // NEW ROUND
+
+ if(phase==='reset'&&timer>1.5){
+  round++;
+
+  // Return object to starting position
+  prize.position.set(
+   (Math.random()-.5)*.5,
+   initialPrizeY,
+   0
+  );
+
+  prize.rotation.set(0,0,0);
+
+  targetX=0;
+  clawX=0;
+  claw.position.y=2.3;
+  phase='ready';
+  timer=0;
+ }
+
+ // CABLE
+
+ const cableLength=Math.max(.2,2.3-claw.position.y);
+ cable.scale.y=cableLength;
+ cable.position.set(
+  clawX,
+  (2.3+claw.position.y)/2,
+  0
+ );
+
+ // OBJECT ROTATION
+
+ if(phase==='ready'||phase==='reset'){
+  prize.rotation.y+=delta*.35;
+ }
+
+ renderer.render(scene,camera);
+}
+
+// RESIZE
 
 function resize(){
-  const w=container.clientWidth;
-  const h=container.clientHeight;
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w,h);
+ const w=container.clientWidth;
+ const h=container.clientHeight;
+
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(w,h);
 }
 
 window.addEventListener('resize',resize);
 
-// START
+// RESTART
+
+dropButton.addEventListener('click',()=>{
+ if(phase==='ready'){
+  drop();
+ }
+});
 
 animate();
-replay();
-
-// MOBILE MENU
-
-document.getElementById('menu').addEventListener('click',()=>{
-  document.getElementById('nav').classList.toggle('open');
-});
-
-document.querySelectorAll('nav a').forEach(a=>{
-  a.addEventListener('click',()=>{
-    document.getElementById('nav').classList.remove('open');
-  });
-});
-
-// LANGUAGE
-
-let language='en';
-
-document.getElementById('language').addEventListener('click',()=>{
-  language=language==='en'?'es':'en';
-  document.documentElement.lang=language;
-
-  document.querySelectorAll('[data-es]').forEach(element=>{
-    element.innerHTML=element.dataset[language];
-  });
-
-  document.querySelectorAll('nav a[data-es]').forEach(element=>{
-    element.textContent=element.dataset[language];
-  });
-
-  document.getElementById('language').textContent=
-    language==='en'?'EN / ES':'ES / EN';
-});
-
-// COPYRIGHT
-
-document.getElementById('year').textContent=new Date().getFullYear();
 
 </script>
-
 </body>
 </html>
