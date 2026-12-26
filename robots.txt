@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rich3dayala.github.io/atipia-studio/sitemap.xml
