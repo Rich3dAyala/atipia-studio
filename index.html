@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Atipia Studio","url":"https://rich3dayala.github.io/atipia-studio/","description":"Estudio de producción audiovisual 3D: renders, animación de producto, CGI y experiencias de marca.","knowsAbout":["Animación 3D","CGI","Motion design","Visualización de producto","Diseño de experiencias de marca"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Atipia Studio","url":"https://rich3dayala.github.io/atipia-studio/","description":"Estudio de producción audiovisual 3D: renders, animación de producto, CGI y experiencias de marca.","email":"ricardoayalaher@gmail.com","telephone":"+52-55-3141-7536","knowsAbout":["Animación 3D","CGI","Motion design","Visualización de producto","Diseño de experiencias de marca"]}
 </script>
 <style>
 :root{--bg:#08090b;--fg:#f1f1ed;--muted:#8b8d91;--line:rgba(255,255,255,.15);--accent:#d9d1bf}
@@ -26,8 +26,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header{position:fixed;z-index:5;top:0;left:0;right:0;padding:27px 34px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
 .brand{font-size:23px;letter-spacing:.25em;font-weight:600}.brand small{display:block;text-align:center;font-size:9px;letter-spacing:.55em;margin-top:5px}
 .topright{font-size:10px;letter-spacing:.18em;color:#c7c7c2;display:flex;gap:24px;align-items:center}
-.topright button{pointer-events:auto;background:none;border:1px solid var(--line);color:inherit;font:inherit;letter-spacing:inherit;padding:8px 12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-#aboutBtn:hover{background:var(--fg);color:#08090b;border-color:var(--fg)}
+.topright button,.topright a{pointer-events:auto;text-decoration:none;background:none;border:1px solid var(--line);color:inherit;font:inherit;letter-spacing:inherit;padding:8px 12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.topright a:hover,#aboutBtn:hover{background:var(--fg);color:#08090b;border-color:var(--fg)}
 .lang{display:flex;gap:4px;pointer-events:none}
 .lang button{border-color:transparent;padding:8px 7px;color:#8b8d91}
 .lang button[aria-pressed="true"]{color:var(--fg);border-color:var(--line)}
@@ -89,7 +89,7 @@ h1{font-size:clamp(22px,3.4vw,42px);font-weight:400;letter-spacing:-.04em;line-h
   <div class="brand">ATIPIA<small>STUDIO</small></div>
   <div class="topright">
     <span class="tag">DESIGN</span><span class="tag">3D</span><span class="tag">CGI</span><span class="tag">MOTION</span>
-    <button id="aboutBtn" type="button" data-i18n="about">ABOUT</button>
+    <a href="mailto:ricardoayalaher@gmail.com">MAIL</a><a href="https://wa.me/525531417536" target="_blank" rel="noopener">WHATSAPP</a><button id="aboutBtn" type="button" data-i18n="about">ABOUT</button>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
