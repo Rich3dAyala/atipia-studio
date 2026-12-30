@@ -82,7 +82,7 @@ h1{margin:24px 0 24px;font-size:clamp(48px,7.2vw,104px);line-height:.92;letter-s
 .sphere-rings::after{height:68%;border-color:rgba(255,255,255,.07)}
 .sphere-core{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:rgba(255,255,255,.72);letter-spacing:.34em;font-size:11px;font-weight:750;line-height:2}
 .sphere-core strong{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.9)}
-.orbit-card{position:absolute;z-index:2;width:29%;aspect-ratio:1.42;transform:translate(-50%,-50%);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.24);background:#15181d;box-shadow:0 22px 55px rgba(0,0,0,.5);padding:0;text-align:left;color:#fff;will-change:left,top,transform,opacity}
+.orbit-card{position:absolute;z-index:2;width:27%;aspect-ratio:1.42;transform:translate(-50%,-50%);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.24);background:#15181d;box-shadow:0 22px 55px rgba(0,0,0,.5);padding:0;text-align:left;color:#fff;will-change:left,top,transform,opacity}
 .orbit-card img,.orbit-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .orbit-card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
 .orbit-label{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;font-size:clamp(9px,1vw,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;text-shadow:0 2px 12px #000}
@@ -243,7 +243,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   h1{font-size:clamp(46px,14vw,72px)}
   .hero-actions .btn{flex:1 1 150px}
   .sphere-stage{width:min(100%,520px)}
-  .orbit-card{width:32%;border-radius:14px}
+  .orbit-card{width:30%;border-radius:14px}
   .orbit-label{left:9px;right:9px;bottom:8px}
   .section-head,.index-tools{grid-template-columns:1fr}
   .project-grid,.service-grid,.process-grid,.detail-grid{grid-template-columns:1fr}
@@ -335,7 +335,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <p class="result-count" id="resultCount" aria-live="polite"></p>
     <div class="project-grid" id="projectGrid"></div>
-    <noscript><p>Proyectos: Porsche 25 Años, Festival Amazon Prime, Ford, Puerto Rico, Subaru, FOOH / Cheetos, Brand Experiences, Art Toy, Motion Studies, Exhibition Design, Digital Worlds, Campaigns, Product Visuals y Environments.</p></noscript>
+    <noscript><p>Proyectos: Porsche 25 Años, Festival Amazon Prime, Ultra by Banorte, Ford, Puerto Rico, Subaru, FOOH / Cheetos, Brand Experiences, Art Toy, Motion Studies, Exhibition Design, Digital Worlds, Campaigns, Product Visuals y Environments.</p></noscript>
   </section>
 
   <section class="services reveal" id="servicios" aria-labelledby="services-title">
@@ -465,10 +465,38 @@ const amazonImages=[
  ['proyectos/amazon-prime/amazon-prime-11.webp','Muro azul con la sonrisa de Amazon, vista lateral'],
  ['proyectos/amazon-prime/amazon-prime-12.webp','Muro azul con la sonrisa de Amazon, vista frontal']
 ].map(([src,alt])=>({src,alt}));
+const ultraImages=[
+ ['proyectos/ultra-banorte/ultra-banorte-01.webp','Vista aérea de los dos stands Banorte y el Estadio Azteca'],
+ ['proyectos/ultra-banorte/ultra-banorte-02.webp','Vista general del stand Banorte 10x10 de dos niveles'],
+ ['proyectos/ultra-banorte/ultra-banorte-03.webp','Vista frontal del stand Banorte 10x10 con Charge Zone'],
+ ['proyectos/ultra-banorte/ultra-banorte-04.webp','Vista lateral del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-05.webp','Vista superior de la terraza del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-06.webp','Cabina DJ y terraza del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-07.webp','Mesas altas en la terraza del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-08.webp','Zona social superior del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-09.webp','Charge Zone interior del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-10.webp','Detalle de contactos de carga del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-11.webp','Interior y lockers del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-12.webp','Chill Zone del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-13.webp','Vista general diurna del stand Banorte 10x10'],
+ ['proyectos/ultra-banorte/ultra-banorte-14.webp','Vista general del stand Banorte 5x5 de dos niveles'],
+ ['proyectos/ultra-banorte/ultra-banorte-15.webp','Vista frontal del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-16.webp','Vista lateral superior del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-17.webp','Acceso y escalera del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-18.webp','Muro de marca y Charge Zone del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-19.webp','Charge Zone y logo Banorte del stand 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-20.webp','Chill Zone y escalera del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-21.webp','Cabina DJ en la terraza del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-22.webp','Detalle nocturno de cabina DJ del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-23.webp','Miradores en la terraza del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-24.webp','Vista de esquina del stand Banorte 5x5'],
+ ['proyectos/ultra-banorte/ultra-banorte-25.webp','Detalle lateral y Charge Zone del stand Banorte 5x5'],
+].map(([src,alt])=>({src,alt}));
 const PROJECTS=[
  {id:'porsche-25-anos',name:'Porsche 25 Años',sub:'Diseño de evento / 3D',cats:['eventos','automotriz'],featured:true,image:'proyectos/porsche/porsche-01.webp',images:porscheImages,colors:['#111','#3a3f45','#d8d2c2'],desc:'Visualización 3D del evento por los 25 años de Porsche en Guadalajara: fachada, exhibición de vehículos y zona de mesas.',scope:['Recorrer la propuesta en 3D','Decidir iluminación, recorridos y exhibición','Presentar el diseño con vistas claras'],deliverables:['Renders de fachada y accesos','Vistas de exhibición y lounge','Planta y detalles del diseño'],page:'proyectos/porsche-25-anos/'},
  {id:'festival-amazon-prime',name:'Festival Amazon Prime',sub:'Diseño de stand / 3D · 2025',cats:['eventos'],featured:true,coverClass:'logo-cover',image:'proyectos/amazon-prime/portada.webp',images:amazonImages,colors:['#000','#003a8c','#00a8e1'],desc:'Diseño 3D del stand para Festival Amazon Prime en Foro GNP, CDMX (2025): espacio inmersivo en azul Prime con arco luminoso, barra central, zonas de interacción y photo opportunities.',scope:['Diseñar el stand y su recorrido','Integrar identidad Prime en cada zona','Crear puntos de interacción y foto'],deliverables:['Renders generales del stand','Vistas de zonas y detalles','Propuesta visual completa'],page:'proyectos/festival-amazon-prime/'},
- {id:'ford',name:'Ford',sub:'Salón del automóvil / Espacio de marca',cats:['eventos','automotriz'],featured:true,image:'portafolio/assets/renders/render-01.jpg',images:fordImages,colors:['#0b1d33','#1d5f9e','#d7e8f5'],desc:'Visualización de espacio automotriz para salón y activación, con vistas generales y detalle de iluminación.',scope:['Mostrar el diseño del stand en 3D','Probar presencia de marca y vehículos','Revisar luz, recorridos y puntos de foto'],deliverables:['Vista general del espacio','Detalles de iluminación','Imágenes para presentación']},
+ {id:'ultra-banorte',name:'Ultra by Banorte',sub:'Diseño de stands / 3D · 2026',cats:['eventos'],featured:true,coverClass:'logo-cover',image:'proyectos/ultra-banorte/portada.webp',images:ultraImages,colors:['#12060a','#c8102e','#f4f2ec'],desc:'Diseño 3D de dos stands Banorte —5×5 y 10×10— para Ultra, festival de música electrónica en el estacionamiento del Estadio Azteca, CDMX (2026): estructuras de dos niveles con terraza, cabina DJ, Charge Zone, Chill Zone y miradores.',scope:['Diseñar dos stands Banorte en dos escalas','Integrar terraza, DJ y zonas de servicio','Crear recorridos y puntos de foto de marca'],deliverables:['Renders generales de ambos stands','Vistas de terraza e interiores','Detalles de Charge Zone y Chill Zone'],page:'proyectos/ultra-banorte/'},
+ {id:'ford',name:'Ford',sub:'Salón del automóvil / Espacio de marca',cats:['eventos','automotriz'],image:'portafolio/assets/renders/render-01.jpg',images:fordImages,colors:['#0b1d33','#1d5f9e','#d7e8f5'],desc:'Visualización de espacio automotriz para salón y activación, con vistas generales y detalle de iluminación.',scope:['Mostrar el diseño del stand en 3D','Probar presencia de marca y vehículos','Revisar luz, recorridos y puntos de foto'],deliverables:['Vista general del espacio','Detalles de iluminación','Imágenes para presentación']},
  {id:'fooh-cheetos',name:'FOOH / Cheetos',sub:'Animación 3D / CGI',cats:['cgi'],colors:['#5c1d0d','#df6a22','#f5bc51'],desc:'Concepto y animación de una intervención digital de gran escala para campaña.',scope:['Crear una escena imposible de fotografiar','Integrar producto, escala y entorno','Pensar la pieza para compartirse'],deliverables:['Concepto y storyboard','Animación CGI','Adaptaciones para redes y medios']},
  {id:'puerto-rico',name:'Puerto Rico',sub:'Chinchorros / Espacios de experiencia',cats:['eventos'],colors:['#183b32','#c78d56','#e0b87e'],desc:'Diseño 3D de espacios inspirados en la cultura y arquitectura tradicional puertorriqueña.',scope:['Traducir identidad cultural a espacio','Definir materiales, color y atmósfera','Visualizar la propuesta completa'],deliverables:['Concepto espacial','Renders de ambiente','Referencias de materiales']},
  {id:'subaru',name:'Subaru',sub:'Jungle Experience',cats:['eventos','automotriz'],colors:['#142d22','#526d45','#d1a95c'],desc:'Propuesta visual inmersiva con vegetación, materiales naturales y visualización 3D.',scope:['Diseñar un entorno de marca memorable','Integrar vehículo, vegetación y materiales','Previsualizar recorridos y fotos'],deliverables:['Diseño del espacio','Renders del entorno','Vistas de detalle']},
@@ -545,9 +573,9 @@ renderProjects(false);requestAnimationFrame(moveFilterIndicator);
 
 /* Esfera libre: rotación por cuaterniones, sin topes de ángulo. */
 const sphere=$('#sphere');
-const sphereProjects=['porsche-25-anos','festival-amazon-prime','ford','fooh-cheetos','subaru','puerto-rico','motion-studies'].map(byId);
+const sphereProjects=['porsche-25-anos','festival-amazon-prime','ultra-banorte','ford','fooh-cheetos','subaru','puerto-rico','motion-studies'].map(byId);
 const sphereCards=sphereProjects.map((p,i)=>{
-  const lat=[-.72,-.18,.38,.78,-.42,.12,-.58][i],lon=i*(Math.PI*2/sphereProjects.length)+.35;
+  const lat=[-.72,-.18,.38,.78,-.42,.12,-.58,.58][i],lon=i*(Math.PI*2/sphereProjects.length)+.35;
   const point=[Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)];
   const el=document.createElement('button');
   el.type='button';el.className=`orbit-card ${p.coverClass||''}`;el.dataset.project=p.id;
