@@ -201,7 +201,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @keyframes ninaShadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.78);opacity:.55}}
 .nina-launch:hover{transform:translateY(-3px) scale(1.02)}
 .nina-face{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff,#aeb6bd 38%,#343a41 78%);color:#08090b;font-weight:900;box-shadow:inset 0 1px 2px #fff,0 8px 24px rgba(0,0,0,.35)}
-.nina-panel{position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:min(540px,calc(100vw - 28px));height:min(780px,calc(100svh - 24px));border-radius:30px;overflow:hidden;display:flex;flex-direction:column;background:rgba(10,12,16,.97);opacity:0;visibility:hidden;transform:translateY(24px) scale(.97);transform-origin:bottom right;transition:opacity .35s var(--ease),transform .5s var(--spring),visibility 0s linear .5s}
+.nina-panel{padding:0;position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:min(540px,calc(100vw - 28px));height:min(780px,calc(100svh - 24px));border-radius:30px;overflow:hidden;display:flex;flex-direction:column;background:rgba(10,12,16,.97);opacity:0;visibility:hidden;transform:translateY(24px) scale(.97);transform-origin:bottom right;transition:opacity .35s var(--ease),transform .5s var(--spring),visibility 0s linear .5s}
 .nina-panel.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .nina-head{flex:0 0 auto;display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--line2);background:rgba(8,9,11,.55)}
 .nina-head-avatar{position:relative;flex:0 0 66px;width:66px;height:56px}
@@ -838,7 +838,7 @@ function addQuick(options){
     b.addEventListener('click',()=>{wrap.remove();answerQuote(option)});
     wrap.appendChild(b);
   });
-  ninaMessages.appendChild(wrap);requestAnimationFrame(()=>{ninaMessages.scrollTop=ninaMessages.scrollHeight});
+  ninaMessages.appendChild(wrap);requestAnimationFrame(()=>{const q=wrap.previousElementSibling;ninaMessages.scrollTop=q?Math.max(0,q.offsetTop-22):ninaMessages.scrollHeight});
 }
 function askQuote(){
   const step=quoteSteps[quoteStep];
