@@ -88,15 +88,19 @@ h1{margin:24px 0 24px;font-size:clamp(48px,7.2vw,104px);line-height:.92;letter-s
 .orbit-label{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;font-size:clamp(9px,1vw,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;text-shadow:0 2px 12px #000}
 .orbit-label small{display:block;margin-top:3px;color:#cfd0cc;font-size:8px;letter-spacing:.16em;font-weight:650}
 .orbit-card.logo-cover{background:#000}.orbit-card.logo-cover img{object-fit:contain;object-position:center 32%;background:#000;padding:10px 16px 38px}
+.orbit-card.render-cover{background:#101114}.orbit-card.render-cover img{object-fit:contain;object-position:center;padding:0 0 36px;box-sizing:border-box;background:#101114}.orbit-card.render-cover::after{inset:auto 0 0;height:36px;background:rgba(0,0,0,.86)}
+.project-card.render-cover{background:#101114}.project-card.render-cover .card-media{bottom:auto;height:52%}.project-card.render-cover .card-media img{object-fit:contain;object-position:center;background:#101114}.project-card.render-cover:hover .card-media img{transform:none}.project-card.render-cover::after{inset:52% 0 0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.94))}
+.detail-hero.render-cover{background:#101114}.detail-hero.render-cover img{height:62%;object-fit:contain;object-position:center;background:#101114}.detail-hero.render-cover::after{inset:62% 0 0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.94))}
+.gallery.render-cover button:first-child{aspect-ratio:16/9}.gallery.render-cover img{object-fit:contain;background:#101114}
 .sphere-hint{margin:8px auto 0;text-align:center;color:var(--faint);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 section{padding:clamp(78px,10vw,132px) 0}
 .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:34px;align-items:end;margin-bottom:42px}
 .section-head h2{margin:16px 0 0;font-size:clamp(42px,6vw,78px);line-height:.95;letter-spacing:-.055em;font-weight:740}
 .section-head p{margin:0;color:var(--muted);line-height:1.7;font-size:16px}
-.featured-grid{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:repeat(2,minmax(250px,1fr));gap:18px}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(330px,1fr));gap:18px}
 .project-card{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:var(--radius);background:var(--panel);min-height:330px;text-align:left;color:var(--fg);padding:0;isolation:isolate;transition:transform .5s var(--ease),border-color .3s}
 .project-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
-.project-card:first-child{grid-row:span 2;min-height:640px}
+.project-card:first-child{min-height:330px}
 .card-media{position:absolute;inset:0;z-index:-2}
 .card-media img,.card-art{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease),filter .5s}
 .project-card:hover .card-media img,.project-card:hover .card-art{transform:scale(1.035)}
@@ -248,7 +252,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .orbit-label{left:9px;right:9px;bottom:8px}
   .section-head,.index-tools{grid-template-columns:1fr}
   .project-grid,.service-grid,.process-grid,.detail-grid{grid-template-columns:1fr}
-  .project-card:first-child{min-height:480px}
+  .project-card:first-child{min-height:420px}
   .index-card,.index-card:first-child{min-height:340px}
   .service{min-height:280px}
   .step{border-right:0;padding-left:0!important}
@@ -336,7 +340,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <p class="result-count" id="resultCount" aria-live="polite"></p>
     <div class="project-grid" id="projectGrid"></div>
-    <noscript><p>Proyectos: Porsche 25 Años, Festival Amazon Prime, Ultra by Banorte, Ford, Puerto Rico, Subaru, FOOH / Cheetos, Brand Experiences, Art Toy, Motion Studies, Exhibition Design, Digital Worlds, Campaigns, Product Visuals y Environments.</p></noscript>
+    <noscript><p>Proyectos: Porsche 25 Años, Festival Amazon Prime, Ultra by Banorte, Royal Canin, Ford, Puerto Rico, Subaru, FOOH / Cheetos, Brand Experiences, Art Toy, Motion Studies, Exhibition Design, Digital Worlds, Campaigns, Product Visuals y Environments.</p></noscript>
   </section>
 
   <section class="services reveal" id="servicios" aria-labelledby="services-title">
@@ -493,10 +497,27 @@ const ultraImages=[
  ['proyectos/ultra-banorte/ultra-banorte-24.webp','Vista de esquina del stand Banorte 5x5'],
  ['proyectos/ultra-banorte/ultra-banorte-25.webp','Detalle lateral y Charge Zone del stand Banorte 5x5'],
 ].map(([src,alt])=>({src,alt}));
+const royalCaninImages=[
+ ['proyectos/royal-canin/royal-canin-01.webp','Escenario principal de Royal Canin en perspectiva, con pantalla de The Vet Business Forum, sillones y logotipo rojo en 3D'],
+ ['proyectos/royal-canin/royal-canin-02.webp','Acercamiento al escenario de Royal Canin con atril, sillones y pantalla de The Vet Business Forum'],
+ ['proyectos/royal-canin/royal-canin-03.webp','Vista amplia del auditorio de madera con el escenario de Royal Canin y filas de butacas'],
+ ['proyectos/royal-canin/royal-canin-04.webp','Vista frontal del auditorio completo con escenario de Royal Canin, butacas y balcones de madera'],
+ ['proyectos/royal-canin/royal-canin-05.webp','Foyer del evento con mesas altas y módulos rojos y blancos junto a ventanales'],
+ ['proyectos/royal-canin/royal-canin-06.webp','Vista general del foyer con mesas altas, módulos de marca, escalera y logotipo Royal Canin en muro de mármol'],
+ ['proyectos/royal-canin/royal-canin-07.webp','Espacio de foto rojo de Royal Canin con sillones, plantas y líneas luminosas'],
+ ['proyectos/royal-canin/royal-canin-08.webp','Zona de mesas altas y módulos de atención en el foyer, junto a ventanales'],
+ ['proyectos/royal-canin/royal-canin-09.webp','Barra larga blanca con gráfica de gato y perro y logotipo de The Vet Business Forum'],
+ ['proyectos/royal-canin/royal-canin-10.webp','Muro de agenda del evento en rojo y blanco con logotipo Royal Canin'],
+ ['proyectos/royal-canin/royal-canin-11.webp','Backdrop de The Vet Business Forum junto a un muro rojo y ventanales'],
+ ['proyectos/royal-canin/royal-canin-12.webp','Vista cenital de la planta del foyer con mesas y módulos distribuidos'],
+ ['proyectos/royal-canin/royal-canin-13.webp','Tablero de contacto del evento con el texto Lo que buscas, aquí puede estar'],
+ ['proyectos/royal-canin/royal-canin-14.webp','Módulo de atención Royal Canin con pantalla, mostrador rojo y banco alto']
+].map(([src,alt])=>({src,alt}));
 const PROJECTS=[
  {id:'porsche-25-anos',name:'Porsche 25 Años',sub:'Diseño de evento / 3D',cats:['eventos','automotriz'],featured:true,image:'proyectos/porsche/porsche-01.webp',images:porscheImages,colors:['#111','#3a3f45','#d8d2c2'],desc:'Visualización 3D del evento por los 25 años de Porsche en Guadalajara: fachada, exhibición de vehículos y zona de mesas.',scope:['Recorrer la propuesta en 3D','Decidir iluminación, recorridos y exhibición','Presentar el diseño con vistas claras'],deliverables:['Renders de fachada y accesos','Vistas de exhibición y lounge','Planta y detalles del diseño'],page:'proyectos/porsche-25-anos/'},
  {id:'festival-amazon-prime',name:'Festival Amazon Prime',sub:'Diseño de stand / 3D · 2025',cats:['eventos'],featured:true,coverClass:'logo-cover',image:'proyectos/amazon-prime/portada.webp',images:amazonImages,colors:['#000','#003a8c','#00a8e1'],desc:'Diseño 3D del stand para Festival Amazon Prime en Foro GNP, CDMX (2025): espacio inmersivo en azul Prime con arco luminoso, barra central, zonas de interacción y photo opportunities.',scope:['Diseñar el stand y su recorrido','Integrar identidad Prime en cada zona','Crear puntos de interacción y foto'],deliverables:['Renders generales del stand','Vistas de zonas y detalles','Propuesta visual completa'],page:'proyectos/festival-amazon-prime/'},
  {id:'ultra-banorte',name:'Ultra by Banorte',sub:'Diseño de stands / 3D · 2026',cats:['eventos'],featured:true,coverClass:'logo-cover cover-ultra',image:'proyectos/ultra-banorte/portada.webp',images:ultraImages,colors:['#12060a','#c8102e','#f4f2ec'],desc:'Diseño 3D de dos stands Banorte —5×5 y 10×10— para Ultra, festival de música electrónica en el estacionamiento del Estadio Azteca, CDMX (2026): estructuras de dos niveles con terraza, cabina DJ, Charge Zone, Chill Zone y miradores.',scope:['Diseñar dos stands Banorte en dos escalas','Integrar terraza, DJ y zonas de servicio','Crear recorridos y puntos de foto de marca'],deliverables:['Renders generales de ambos stands','Vistas de terraza e interiores','Detalles de Charge Zone y Chill Zone'],page:'proyectos/ultra-banorte/'},
+ {id:'royal-canin',name:'Royal Canin',sub:'Diseño y visualización 3D del evento · 2026',cats:['eventos'],featured:true,coverClass:'render-cover',image:'proyectos/royal-canin/royal-canin-01.webp',images:royalCaninImages,colors:['#160607','#e2001a','#f4efe8'],desc:'Diseño y visualización 3D del evento Royal Canin en El Cantoral, CDMX (2026): escenario principal, foyer con mesas y módulos, agenda, espacio de foto y zonas de contacto de The Vet Business Forum.',scope:['Diseñar y visualizar el evento en 3D','Integrar identidad Royal Canin en escenario y foyer','Definir zonas de encuentro, agenda y foto'],deliverables:['Renders del escenario principal','Vistas del foyer y módulos','Planta y detalles del diseño'],page:'proyectos/royal-canin/'},
  {id:'ford',name:'Ford',sub:'Salón del automóvil / Espacio de marca',cats:['eventos','automotriz'],image:'portafolio/assets/renders/render-01.jpg',images:fordImages,colors:['#0b1d33','#1d5f9e','#d7e8f5'],desc:'Visualización de espacio automotriz para salón y activación, con vistas generales y detalle de iluminación.',scope:['Mostrar el diseño del stand en 3D','Probar presencia de marca y vehículos','Revisar luz, recorridos y puntos de foto'],deliverables:['Vista general del espacio','Detalles de iluminación','Imágenes para presentación']},
  {id:'fooh-cheetos',name:'FOOH / Cheetos',sub:'Animación 3D / CGI',cats:['cgi'],colors:['#5c1d0d','#df6a22','#f5bc51'],desc:'Concepto y animación de una intervención digital de gran escala para campaña.',scope:['Crear una escena imposible de fotografiar','Integrar producto, escala y entorno','Pensar la pieza para compartirse'],deliverables:['Concepto y storyboard','Animación CGI','Adaptaciones para redes y medios']},
  {id:'puerto-rico',name:'Puerto Rico',sub:'Chinchorros / Espacios de experiencia',cats:['eventos'],colors:['#183b32','#c78d56','#e0b87e'],desc:'Diseño 3D de espacios inspirados en la cultura y arquitectura tradicional puertorriqueña.',scope:['Traducir identidad cultural a espacio','Definir materiales, color y atmósfera','Visualizar la propuesta completa'],deliverables:['Concepto espacial','Renders de ambiente','Referencias de materiales']},
@@ -574,7 +595,7 @@ renderProjects(false);requestAnimationFrame(moveFilterIndicator);
 
 /* Esfera libre: rotación por cuaterniones, sin topes de ángulo. */
 const sphere=$('#sphere');
-const sphereProjects=['porsche-25-anos','festival-amazon-prime','ultra-banorte','ford','fooh-cheetos','subaru','puerto-rico','motion-studies'].map(byId);
+const sphereProjects=['porsche-25-anos','festival-amazon-prime','ultra-banorte','ford','fooh-cheetos','subaru','puerto-rico','royal-canin'].map(byId);
 const sphereCards=sphereProjects.map((p,i)=>{
   const lat=[-.72,-.18,.38,.78,-.42,.12,-.58,.58][i],lon=i*(Math.PI*2/sphereProjects.length)+.35;
   const point=[Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)];
@@ -671,7 +692,7 @@ paintSphere();requestAnimationFrame(sphereLoop);
 const detailOverlay=$('#detailOverlay'),detailContent=$('#detailContent');
 let currentProject=null,lastFocus=null;
 function detailHTML(p){
-  const gallery=p.images?`<div class="gallery" aria-label="Galería de ${p.name}">${p.images.map((im,i)=>`<button type="button" data-gallery="${i}" aria-label="Ampliar imagen ${i+1}: ${im.alt}"><img src="${im.src}" alt="${im.alt}" loading="${i<2?'eager':'lazy'}" decoding="async"><span class="zoom-pill">AMPLIAR</span></button>`).join('')}</div>`:'';
+  const gallery=p.images?`<div class="gallery ${p.coverClass||''}" aria-label="Galería de ${p.name}">${p.images.map((im,i)=>`<button type="button" data-gallery="${i}" aria-label="Ampliar imagen ${i+1}: ${im.alt}"><img src="${im.src}" alt="${im.alt}" loading="${i<2?'eager':'lazy'}" decoding="async"><span class="zoom-pill">AMPLIAR</span></button>`).join('')}</div>`:'';
   return `<div class="detail-hero ${p.coverClass||''}">
       ${p.image?`<img src="${p.image}" alt="${p.images?.[0]?.alt||p.name}">`:`<div class="detail-art" style="${artStyle(p)};display:grid;place-items:center"><span style="font-size:clamp(64px,12vw,170px);font-weight:850;letter-spacing:-.08em;color:rgba(255,255,255,.9)">${p.name.split(' ')[0]}</span></div>`}
       <div class="detail-copy"><div class="eyebrow">${p.sub}</div><h2 id="detailTitle">${p.name}</h2><p>${p.desc}</p></div>
