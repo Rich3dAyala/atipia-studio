@@ -97,7 +97,7 @@ section{padding:clamp(78px,10vw,132px) 0}
 .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:34px;align-items:end;margin-bottom:42px}
 .section-head h2{margin:16px 0 0;font-size:clamp(42px,6vw,78px);line-height:.95;letter-spacing:-.055em;font-weight:740}
 .section-head p{margin:0;color:var(--muted);line-height:1.7;font-size:16px}
-.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(330px,1fr));gap:18px}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(330px,1fr);gap:18px}
 .project-card{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:var(--radius);background:var(--panel);min-height:330px;text-align:left;color:var(--fg);padding:0;isolation:isolate;transition:transform .5s var(--ease),border-color .3s}
 .project-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
 .project-card:first-child{min-height:330px}
@@ -513,6 +513,30 @@ const royalCaninImages=[
  ['proyectos/royal-canin/royal-canin-13.webp','Tablero de contacto del evento con el texto Lo que buscas, aquí puede estar'],
  ['proyectos/royal-canin/royal-canin-14.webp','Módulo de atención Royal Canin con pantalla, mostrador rojo y banco alto']
 ].map(([src,alt])=>({src,alt}));
+const subaruImages=[
+ ['proyectos/subaru/subaru-20.webp','Vehículo Subaru sobre plataforma de exhibición, con mesas altas y pantallas en iluminación azul'],
+ ['proyectos/subaru/subaru-02.webp','Auditorio con filas de sillas blancas frente a pantalla Subaru, estandartes y muro verde'],
+ ['proyectos/subaru/subaru-03.webp','Auditorio con vehículo Subaru en escenario frente a pantalla y filas de sillas blancas'],
+ ['proyectos/subaru/subaru-04.webp','Vista lateral del escenario Subaru con estandartes, muro verde, bambú y piso de grava'],
+ ['proyectos/subaru/subaru-05.webp','Vista frontal del auditorio Subaru con vehículo en escenario, pantalla y sillas blancas'],
+ ['proyectos/subaru/subaru-06.webp','Centro de mesa con logotipo Subaru, hojas tropicales y base de piedra'],
+ ['proyectos/subaru/subaru-07.webp','Corredor de mesas altas iluminadas bajo pantallas Subaru de gran formato'],
+ ['proyectos/subaru/subaru-08.webp','Plataforma de exhibición Subaru en luz azul, con pantalla, estandartes y vegetación'],
+ ['proyectos/subaru/subaru-09.webp','Vista trasera del vehículo Subaru sobre plataforma, junto a pantalla y estandartes'],
+ ['proyectos/subaru/subaru-10.webp','Vehículo Subaru de perfil sobre plataforma, con mesas altas en primer plano'],
+ ['proyectos/subaru/subaru-11.webp','Vehículo Subaru con cajuela abierta sobre plataforma de exhibición en luz azul'],
+ ['proyectos/subaru/subaru-12.webp','Acercamiento trasero al vehículo Subaru con cajuela abierta y borde luminoso en la plataforma'],
+ ['proyectos/subaru/subaru-13.webp','Zona de cóctel con mesas altas, pantallas Subaru y vegetación a lo largo del salón'],
+ ['proyectos/subaru/subaru-14.webp','Corredor de mesas altas frente a muros de selva y logotipos Subaru'],
+ ['proyectos/subaru/subaru-15.webp','Barra de madera con logotipo Subaru frente a muro de selva y zona de mesas altas'],
+ ['proyectos/subaru/subaru-16.webp','Escenario Subaru con pantalla de vehículo, plantas, rocas y cajas de madera'],
+ ['proyectos/subaru/subaru-18.webp','Acceso iluminado en azul con muros de cristal, rocas y vegetación'],
+ ['proyectos/subaru/subaru-19.webp','Zona de cóctel con mesas altas bajo pantallas de vehículos Subaru en paisaje rocoso'],
+ ['proyectos/subaru/subaru-21.webp','Mesas altas y bancos blancos frente a pantallas Subaru y sombrilla azul'],
+ ['proyectos/subaru/subaru-22.webp','Vehículo Subaru sobre fondo negro con cajuela abierta y consola de DJ integrada'],
+ ['proyectos/subaru/subaru-23.webp','Vista lateral del vehículo Subaru sobre fondo negro con cajuela abierta y consola de DJ'],
+ ['proyectos/subaru/subaru-24.webp','Vista trasera del vehículo Subaru sobre fondo negro con cajuela abierta y consola de DJ']
+].map(([src,alt])=>({src,alt}));
 const PROJECTS=[
  {id:'porsche-25-anos',name:'Porsche 25 Años',sub:'Diseño de evento / 3D',cats:['eventos','automotriz'],featured:true,image:'proyectos/porsche/porsche-01.webp',images:porscheImages,colors:['#111','#3a3f45','#d8d2c2'],desc:'Visualización 3D del evento por los 25 años de Porsche en Guadalajara: fachada, exhibición de vehículos y zona de mesas.',scope:['Recorrer la propuesta en 3D','Decidir iluminación, recorridos y exhibición','Presentar el diseño con vistas claras'],deliverables:['Renders de fachada y accesos','Vistas de exhibición y lounge','Planta y detalles del diseño'],page:'proyectos/porsche-25-anos/'},
  {id:'festival-amazon-prime',name:'Festival Amazon Prime',sub:'Diseño de stand / 3D · 2025',cats:['eventos'],featured:true,coverClass:'logo-cover',image:'proyectos/amazon-prime/portada.webp',images:amazonImages,colors:['#000','#003a8c','#00a8e1'],desc:'Diseño 3D del stand para Festival Amazon Prime en Foro GNP, CDMX (2025): espacio inmersivo en azul Prime con arco luminoso, barra central, zonas de interacción y photo opportunities.',scope:['Diseñar el stand y su recorrido','Integrar identidad Prime en cada zona','Crear puntos de interacción y foto'],deliverables:['Renders generales del stand','Vistas de zonas y detalles','Propuesta visual completa'],page:'proyectos/festival-amazon-prime/'},
@@ -521,7 +545,7 @@ const PROJECTS=[
  {id:'ford',name:'Ford',sub:'Salón del automóvil / Espacio de marca',cats:['eventos','automotriz'],image:'portafolio/assets/renders/render-01.jpg',images:fordImages,colors:['#0b1d33','#1d5f9e','#d7e8f5'],desc:'Visualización de espacio automotriz para salón y activación, con vistas generales y detalle de iluminación.',scope:['Mostrar el diseño del stand en 3D','Probar presencia de marca y vehículos','Revisar luz, recorridos y puntos de foto'],deliverables:['Vista general del espacio','Detalles de iluminación','Imágenes para presentación']},
  {id:'fooh-cheetos',name:'FOOH / Cheetos',sub:'Animación 3D / CGI',cats:['cgi'],colors:['#5c1d0d','#df6a22','#f5bc51'],desc:'Concepto y animación de una intervención digital de gran escala para campaña.',scope:['Crear una escena imposible de fotografiar','Integrar producto, escala y entorno','Pensar la pieza para compartirse'],deliverables:['Concepto y storyboard','Animación CGI','Adaptaciones para redes y medios']},
  {id:'puerto-rico',name:'Puerto Rico',sub:'Chinchorros / Espacios de experiencia',cats:['eventos'],colors:['#183b32','#c78d56','#e0b87e'],desc:'Diseño 3D de espacios inspirados en la cultura y arquitectura tradicional puertorriqueña.',scope:['Traducir identidad cultural a espacio','Definir materiales, color y atmósfera','Visualizar la propuesta completa'],deliverables:['Concepto espacial','Renders de ambiente','Referencias de materiales']},
- {id:'subaru',name:'Subaru',sub:'Jungle Experience',cats:['eventos','automotriz'],colors:['#142d22','#526d45','#d1a95c'],desc:'Propuesta visual inmersiva con vegetación, materiales naturales y visualización 3D.',scope:['Diseñar un entorno de marca memorable','Integrar vehículo, vegetación y materiales','Previsualizar recorridos y fotos'],deliverables:['Diseño del espacio','Renders del entorno','Vistas de detalle']},
+ {id:'subaru',name:'Subaru',sub:'Diseño y visualización 3D · 2026',cats:['eventos','automotriz'],featured:true,coverClass:'render-cover',image:'proyectos/subaru/subaru-20.webp',images:subaruImages,colors:['#07131f','#1456a0','#d8e6ef'],desc:'Diseño y visualización 3D de Subaru en las instalaciones de TV Azteca, CDMX (2026): escenario de presentación, vehículo en exhibición, zona de cóctel, pantallas de gran formato, vegetación, bambú y acceso iluminado.',scope:['Diseñar y visualizar el evento en 3D','Integrar vehículo, escenario y pantallas','Definir zona de cóctel, acceso y puntos de foto'],deliverables:['Renders del escenario y la exhibición','Vistas de zona de cóctel y acceso','Detalles de vehículo y ambientación'],page:'proyectos/subaru/'},
  {id:'brand-experiences',name:'Brand Experiences',sub:'Diseño espacial',cats:['eventos'],colors:['#242a31','#8c9294','#d7d1c4'],desc:'Conceptos espaciales y propuestas visuales de marca.',scope:['Convertir una idea de marca en espacio','Definir interacción y recorrido','Presentar la propuesta con claridad'],deliverables:['Concepto y mood visual','Renders espaciales','Guía visual de materiales']},
  {id:'art-toy',name:'Art Toy',sub:'Diseño de objeto / 3D',cats:['producto'],colors:['#352a3d','#8c729c','#d6c4df'],desc:'Diseño de objeto y exploración formal en 3D.',scope:['Explorar forma, proporción y personaje','Probar acabados en visualización 3D','Preparar variantes visuales'],deliverables:['Modelado 3D','Renders de variantes','Archivos de modelo según alcance']},
  {id:'motion-studies',name:'Motion Studies',sub:'Motion / CGI',cats:['cgi'],colors:['#142c3b','#32718a','#c0dce1'],desc:'Exploraciones de movimiento, luz, materiales y composición.',scope:['Encontrar un lenguaje de movimiento','Probar ritmo, cámara y materiales','Crear piezas cortas de alto impacto'],deliverables:['Loops y animaciones','Frames clave','Adaptaciones verticales y horizontales']},
