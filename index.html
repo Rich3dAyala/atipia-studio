@@ -201,32 +201,32 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @keyframes ninaShadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.78);opacity:.55}}
 .nina-launch:hover{transform:translateY(-3px) scale(1.02)}
 .nina-face{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff,#aeb6bd 38%,#343a41 78%);color:#08090b;font-weight:900;box-shadow:inset 0 1px 2px #fff,0 8px 24px rgba(0,0,0,.35)}
-.nina-panel{position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:min(430px,calc(100vw - 28px));height:min(700px,calc(100svh - 36px));border-radius:30px;overflow:hidden;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(24px) scale(.97);transform-origin:bottom right;transition:opacity .35s var(--ease),transform .5s var(--spring),visibility 0s linear .5s}
+.nina-panel{position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:min(540px,calc(100vw - 28px));height:min(780px,calc(100svh - 24px));border-radius:30px;overflow:hidden;display:flex;flex-direction:column;background:rgba(10,12,16,.97);opacity:0;visibility:hidden;transform:translateY(24px) scale(.97);transform-origin:bottom right;transition:opacity .35s var(--ease),transform .5s var(--spring),visibility 0s linear .5s}
 .nina-panel.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.nina-head{display:flex;align-items:center;gap:13px;padding:18px;border-bottom:1px solid var(--line2);background:rgba(8,9,11,.28)}
+.nina-head{flex:0 0 auto;display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--line2);background:rgba(8,9,11,.55)}
 .nina-head-avatar{position:relative;flex:0 0 66px;width:66px;height:56px}
 .nina-state-img{position:absolute;left:50%;bottom:0;width:66px;height:auto;transform:translateX(-50%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.34));transition:opacity .22s var(--ease),transform .35s var(--spring)}
 .nina-state-img.changing{opacity:0;transform:translateX(-50%) translateY(5px) scale(.94)}
 .nina-head h2{margin:0;font-size:18px;letter-spacing:-.02em}
 .nina-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
 .nina-head button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:20px}
-.nina-messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,rgba(8,9,11,.2),rgba(8,9,11,.55))}
-.msg{max-width:88%;padding:13px 15px;border-radius:20px;line-height:1.55;font-size:14px;white-space:pre-wrap}
+.nina-messages{flex:1 1 auto;min-height:0;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(8,9,11,.2),rgba(8,9,11,.55))}
+.msg{max-width:90%;padding:14px 16px;border-radius:20px;line-height:1.55;font-size:15px;white-space:pre-wrap}
 .msg.nina{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-bottom-left-radius:7px}
 .msg.user{align-self:flex-end;background:#f4f2ec;color:#08090b;border-bottom-right-radius:7px}
-.quick{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:100%}
-.quick button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 13px;font-size:13px;transition:background .2s,transform .3s var(--spring)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-self:stretch;width:100%}
+.quick button{min-height:52px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.3;text-align:left;transition:background .2s,transform .3s var(--spring)}
 .quick button:hover{background:#fff;color:#000;transform:translateY(-1px)}
 .summary{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);border-radius:20px;padding:16px;line-height:1.6;font-size:14px}
 .summary strong{display:block;margin-bottom:8px}
-.nina-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 14px;background:rgba(8,9,11,.55)}
+.nina-actions{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 14px;background:rgba(8,9,11,.55)}
 .nina-actions a{display:none;align-items:center;justify-content:center;min-height:48px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
 .nina-actions a.show{display:inline-flex}
 .send-wa{background:#f4f2ec;color:#08090b}.send-mail{border:1px solid var(--line);color:#fff}
-.nina-form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line2);background:rgba(8,9,11,.72)}
+.nina-form{flex:0 0 auto;display:flex;gap:10px;padding:14px;border-top:1px solid var(--line2);background:rgba(8,9,11,.72)}
 .nina-form textarea{flex:1;resize:none;min-height:48px;max-height:110px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06);color:#fff;padding:13px 15px;outline:none}
 .nina-form button{width:52px;border:0;border-radius:18px;background:#f4f2ec;color:#08090b;font-size:20px;font-weight:900}
-.nina-note{padding:0 18px 14px;background:rgba(8,9,11,.72);color:var(--faint);font-size:11px;line-height:1.45}
+.nina-note{flex:0 0 auto;padding:0 18px 14px;background:rgba(8,9,11,.72);color:var(--faint);font-size:11px;line-height:1.45}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:980px){
@@ -262,7 +262,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .detail-cta{align-items:flex-start;flex-direction:column}
   .lightbox figure{padding:72px 14px 92px}
   .lb-prev{left:10px}.lb-next{right:10px}.lb-btn{width:46px;height:46px}
-  .nina-panel{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(720px,calc(100svh - 20px))}
+  .nina-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100svh - 16px);border-radius:24px}.nina-messages{padding:18px}.quick{grid-template-columns:1fr}.quick button{min-height:50px}
   .nina-launch{right:14px;bottom:14px;min-height:60px;padding-left:84px}
   .nina-launch-img{width:80px;bottom:7px}
   .nina-launch::after{left:15px;width:52px}
@@ -809,14 +809,23 @@ const NINA_POSES={saludando:ninaStateImg.src,paz:'data:image/webp;base64,UklGRsp
 const NINA_ALT={saludando:'Nina, personaje corazón vintage de Atipia, saludando',paz:'Nina, personaje corazón vintage de Atipia, haciendo la señal de paz',flor:'Nina, personaje corazón vintage de Atipia, sosteniendo una flor'};
 let ninaPose='saludando';
 function setNinaPose(pose){if(!NINA_POSES[pose]||pose===ninaPose)return;ninaPose=pose;const swap=()=>{ninaStateImg.src=NINA_POSES[pose];ninaStateImg.alt=NINA_ALT[pose];ninaStateImg.classList.remove('changing')};if(reduceMotion){swap();return}ninaStateImg.classList.add('changing');setTimeout(swap,180)}
-const quoteSteps=[
- {key:'type',question:'¿Qué quieres crear?',options:['Diseño 3D de stand o espacio','Animación 3D / CGI','Producto en 3D','Campaña o FOOH','Todavía no lo sé']},
- {key:'date',question:'¿Para cuándo necesitas los entregables? Si aún no hay fecha, dime “sin fecha”.'},
- {key:'scope',question:'Cuéntame el alcance: qué se vería, referencias que tengas y qué entregables audiovisuales imaginas.'},
- {key:'budget',question:'¿Tienes un presupuesto aproximado? Es opcional y ayuda a proponer el alcance correcto.',options:['Menos de $50k MXN','$50k–$150k MXN','$150k–$300k MXN','Más de $300k MXN','Prefiero no decirlo']},
- {key:'name',question:'¿Cómo te llamas?'},
- {key:'contact',question:'¿A qué correo o WhatsApp puede responderte Rich?'}
-];
+const typeStep={key:'type',question:'¿Qué quieres crear?',options:['Diseño 3D de stand o experiencia','Animación 3D / CGI','Producto en 3D','Campaña o FOOH','Todavía no lo sé']};
+const budgetStep={key:'budget',question:'¿Tienes un presupuesto aproximado? Es opcional y ayuda a proponer el alcance correcto.',options:['Menos de $50k MXN','$50k–$150k MXN','$150k–$300k MXN','Más de $300k MXN','Prefiero no decirlo']};
+const closingSteps=[budgetStep,{key:'name',question:'¿Cómo te llamas?'},{key:'contact',question:'¿A qué correo o WhatsApp puede responderte Rich?'}];
+function buildQuoteSteps(type){
+  if(type==='Diseño 3D de stand o experiencia'){
+    return [typeStep,
+      {key:'size',question:'¿Qué tamaño y formato tendría?',options:['3 × 3 m','5 × 5 m','10 × 10 m','Otro tamaño','Aún no lo sé']},
+      {key:'concept',question:'¿Tienes algún concepto que quieras aplicar?',options:['Sí','No']},
+      {key:'presentation',question:'¿Cuándo quieres presentar la propuesta?',options:['Esta semana','En 2 semanas','En un mes','Sin fecha todavía']},
+      ...closingSteps];
+  }
+  return [typeStep,
+    {key:'date',question:'¿Para cuándo necesitas los entregables? Si aún no hay fecha, dime “sin fecha”.'},
+    {key:'scope',question:'Cuéntame el alcance: qué se vería, referencias que tengas y qué entregables audiovisuales imaginas.'},
+    ...closingSteps];
+}
+let quoteSteps=[typeStep];
 let quote=null,quoteStep=0,ninaStarted=false;
 function addMsg(text,who='nina'){
   const el=document.createElement('div');el.className='msg '+who;el.textContent=text;
@@ -829,7 +838,7 @@ function addQuick(options){
     b.addEventListener('click',()=>{wrap.remove();answerQuote(option)});
     wrap.appendChild(b);
   });
-  ninaMessages.appendChild(wrap);ninaMessages.scrollTop=ninaMessages.scrollHeight;
+  ninaMessages.appendChild(wrap);requestAnimationFrame(()=>{ninaMessages.scrollTop=ninaMessages.scrollHeight});
 }
 function askQuote(){
   const step=quoteSteps[quoteStep];
@@ -841,19 +850,28 @@ function askQuote(){
 function answerQuote(value){
   const clean=value.trim();if(!clean)return;
   addMsg(clean,'user');
-  quote[quoteSteps[quoteStep].key]=clean;
+  const currentStep=quoteSteps[quoteStep];
+  quote[currentStep.key]=clean;
+  if(currentStep.key==='type')quoteSteps=buildQuoteSteps(clean);
+  if(currentStep.key==='concept'&&clean.toLocaleLowerCase('es')==='sí'){
+    quoteSteps.splice(quoteStep+1,0,{key:'conceptDetail',question:'Cuéntame el concepto que quieres aplicar.'});
+  }
   quoteStep++;if(quoteStep<quoteSteps.length)setNinaPose('paz');setTimeout(askQuote,reduceMotion?0:260);
 }
 function finishQuote(){
   setNinaPose('flor');
   const summary=[
     `Tipo de proyecto: ${quote.type}`,
-    `Fecha objetivo: ${quote.date}`,
-    `Alcance: ${quote.scope}`,
+    quote.size?`Tamaño y formato: ${quote.size}`:'',
+    quote.concept?`Concepto por aplicar: ${quote.concept}`:'',
+    quote.conceptDetail?`Concepto: ${quote.conceptDetail}`:'',
+    quote.presentation?`Presentación de la propuesta: ${quote.presentation}`:'',
+    quote.date?`Fecha objetivo: ${quote.date}`:'',
+    quote.scope?`Alcance: ${quote.scope}`:'',
     `Presupuesto: ${quote.budget}`,
     `Nombre: ${quote.name}`,
     `Contacto: ${quote.contact}`
-  ].join('\n');
+  ].filter(Boolean).join('\n');
   addMsg('Listo. Te preparé este resumen para Rich. Revísalo y elige por dónde enviarlo; yo no lo mando automáticamente.');
   const box=document.createElement('div');box.className='summary';
   const strong=document.createElement('strong');strong.textContent='Resumen del proyecto';
@@ -867,11 +885,11 @@ function finishQuote(){
 }
 function startQuote(prefillType=''){
   setNinaPose('saludando');
-  quote={};quoteStep=0;ninaMessages.innerHTML='';
+  quote={};quoteStep=0;quoteSteps=[typeStep];ninaMessages.innerHTML='';
   $('#sendWhatsApp').classList.remove('show');$('#sendMail').classList.remove('show');
   addMsg('Hola, soy Nina. Te ayudo a ordenar el brief para que Rich entienda rápido qué necesitas. No prometo precio ni fecha: eso lo confirma él con el alcance claro.');
   if(prefillType){
-    quote.type=prefillType;quoteStep=1;
+    quote.type=prefillType;quoteSteps=buildQuoteSteps(prefillType);quoteStep=1;
     addMsg(prefillType,'user');
   }
   askQuote();
